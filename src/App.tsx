@@ -3477,28 +3477,6 @@ export default function App() {
                       onChange={(e) => setUserProfile({ ...userProfile, relationshipGoal: e.target.value })}
                       placeholder="e.g. Companionship, Shared Travels Close Friends"
                     />
-                    <div className="mt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
-                      <span className="text-[10px] font-bold text-amber-850 uppercase tracking-wider">Nearby Search Radius</span>
-                      <div className="flex items-center gap-1 flex-wrap">
-                        {[25, 50, 100, 200].map((radius) => (
-                          <button
-                            key={radius}
-                            type="button"
-                            onClick={() => {
-                              setNearbyRadiusMiles(radius);
-                              setUserProfile({ ...userProfile, searchRadiusMiles: radius });
-                            }}
-                            className={`text-[10px] px-2 py-0.5 rounded-md border font-bold transition-all cursor-pointer ${
-                              nearbyRadiusMiles === radius
-                                ? "bg-amber-950 text-white border-amber-950"
-                                : "bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100"
-                            }`}
-                          >
-                            {radius} km
-                          </button>
-                        ))}
-                      </div>
-                    </div>
                   </div>
                 </div>
 

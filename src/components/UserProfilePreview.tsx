@@ -433,22 +433,13 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
         </div>
 
         {/* Key Life Metrics Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
           <div className="bg-white/80 border border-amber-200/70 rounded-2xl p-3.5 shadow-2xs">
             <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">
               Life Chapter
             </span>
             <p className="font-bold text-xs sm:text-sm text-amber-950 mt-0.5 truncate">
               {userProfile.relationshipGoal || "Companionship"}
-            </p>
-          </div>
-
-          <div className="bg-white/80 border border-amber-200/70 rounded-2xl p-3.5 shadow-2xs">
-            <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">
-              Proximity Range
-            </span>
-            <p className="font-bold text-xs sm:text-sm text-amber-950 mt-0.5">
-              Within {userProfile.searchRadiusMiles || 50} km
             </p>
           </div>
 
