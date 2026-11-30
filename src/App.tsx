@@ -70,6 +70,7 @@ import { UnifiedCompassExplorer } from "./components/UnifiedCompassExplorer";
 import { AdmirersVaultModal } from "./components/AdmirersVaultModal";
 import { SubscriptionTiersModal } from "./components/SubscriptionTiersModal";
 import { UserProfilePreview } from "./components/UserProfilePreview";
+import { VocationCombobox } from "./components/VocationCombobox";
 import { audioVoiceService } from "./lib/audioService";
 import { auth, googleAuthProvider } from "./lib/firebase";
 import { onAuthStateChanged, signInWithPopup, signOut as fbSignOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
@@ -3574,41 +3575,12 @@ export default function App() {
                         <Briefcase className="w-3.5 h-3.5 text-amber-700" />
                         <span>Vocation & Life Experience</span>
                       </label>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <select
-                          aria-label="Vocation & Life Experience Preset"
-                          value={
-                            VOCATION_EXPERIENCE_PRESETS.includes(userProfile.occupation || "")
-                              ? userProfile.occupation
-                              : "__custom__"
-                          }
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            if (val === "__custom__") {
-                              if (VOCATION_EXPERIENCE_PRESETS.includes(userProfile.occupation || "")) {
-                                setUserProfile({ ...userProfile, occupation: "" });
-                              }
-                            } else {
-                              setUserProfile({ ...userProfile, occupation: val });
-                            }
-                          }}
-                          className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium cursor-pointer"
-                        >
-                          {VOCATION_EXPERIENCE_PRESETS.map((preset) => (
-                            <option key={preset} value={preset}>
-                              {preset}
-                            </option>
-                          ))}
-                          <option value="__custom__">Custom / Enter Your Own...</option>
-                        </select>
-                        <input
-                          type="text"
-                          value={userProfile.occupation || ""}
-                          onChange={(e) => setUserProfile({ ...userProfile, occupation: e.target.value })}
-                          placeholder="Or refine / type custom vocation..."
-                          className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium"
-                        />
-                      </div>
+                      <VocationCombobox
+                        value={userProfile.occupation || ""}
+                        onChange={(val) => setUserProfile({ ...userProfile, occupation: val })}
+                        presets={VOCATION_EXPERIENCE_PRESETS}
+                        placeholder="Type your vocation or choose from presets..."
+                      />
                     </div>
                   </div>
 
