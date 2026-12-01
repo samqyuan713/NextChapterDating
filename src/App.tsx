@@ -3706,31 +3706,6 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Active Selected Hobbies with Remove buttons */}
-                  <div className="mb-4">
-                    <div className="flex flex-wrap gap-2">
-                      {userProfile.interests.map((hobby) => (
-                        <span
-                          key={hobby}
-                          className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-amber-950 text-white font-medium shadow-xs"
-                        >
-                          <span>{hobby}</span>
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveInterest(hobby)}
-                            className="text-amber-300 hover:text-white transition-colors cursor-pointer text-xs font-bold"
-                            title={`Remove ${hobby}`}
-                          >
-                            ✕
-                          </button>
-                        </span>
-                      ))}
-                      {userProfile.interests.length === 0 && (
-                        <p className="text-xs text-amber-700 italic">No hobbies selected yet. Select from popular presets below or enter your own.</p>
-                      )}
-                    </div>
-                  </div>
-
                   {/* Custom Hobby Input */}
                   <div className="flex items-center gap-2 mb-4">
                     <input
@@ -3756,12 +3731,25 @@ export default function App() {
                     </button>
                   </div>
 
-                  {/* Preset Hobbies Picker */}
+                  {/* Unified Preset & Custom Hobbies Picker */}
                   <div className="space-y-1.5">
                     <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">
-                      Popular Mature Hobbies & Interests:
+                      Select or Tap to Toggle ({userProfile.interests.length} Selected):
                     </span>
-                    <div className="flex flex-wrap gap-1.5 max-h-[140px] overflow-y-auto p-2 bg-amber-50/20 border border-amber-100/50 rounded-2xl">
+                    <div className="flex flex-wrap gap-1.5 max-h-[180px] overflow-y-auto p-2 bg-amber-50/20 border border-amber-100/50 rounded-2xl">
+                      {userProfile.interests
+                        .filter((hobby) => !INTERESTS_PRESETS.includes(hobby))
+                        .map((customHobby) => (
+                          <button
+                            key={customHobby}
+                            type="button"
+                            onClick={() => handleRemoveInterest(customHobby)}
+                            title={`Remove ${customHobby}`}
+                            className="text-xs px-2.5 py-1 rounded-xl border bg-amber-950 border-amber-950 text-white shadow-xs font-medium transition-all cursor-pointer hover:bg-amber-900"
+                          >
+                            ✓ {customHobby} ✕
+                          </button>
+                        ))}
                       {INTERESTS_PRESETS.map((interest) => {
                         const isSelected = userProfile.interests.includes(interest);
                         return (
