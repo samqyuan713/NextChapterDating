@@ -4234,20 +4234,6 @@ export default function App() {
                         <Eye className="w-4 h-4 text-amber-200" />
                         <span>Save & View Profile</span>
                       </button>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          saveUserProfile(userProfile).catch(console.error);
-                          setProfileSaveSuccess(true);
-                          setTimeout(() => setProfileSaveSuccess(false), 3000);
-                          setActiveTab("gardens");
-                          scrollToTop("smooth");
-                        }}
-                        className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl transition-all shadow-sm text-xs cursor-pointer flex items-center justify-center gap-1.5"
-                      >
-                        <Compass className="w-4 h-4 text-emerald-200" />
-                        <span>Save & Go to Discovery</span>
-                      </button>
                     </div>
                   </div>
 
