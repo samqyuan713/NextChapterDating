@@ -11,7 +11,6 @@ import {
   Crown,
   Heart,
   Sparkles,
-  Compass,
   FileText,
   Volume2,
   Calendar,
@@ -61,7 +60,6 @@ interface UserProfilePreviewProps {
   onEdit: () => void;
   onOpenSubscriptionModal: () => void;
   onOpenVault: () => void;
-  onGoToDiscovery: () => void;
   userLocation?: {
     latitude: number;
     longitude: number;
@@ -77,7 +75,6 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
   onEdit,
   onOpenSubscriptionModal,
   onOpenVault,
-  onGoToDiscovery,
   userLocation,
   admirerCount = 4,
 }) => {
@@ -505,15 +502,6 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
             >
               <PenSquare className="w-4 h-4 text-amber-300" />
               <span>Edit Profile Details</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onGoToDiscovery}
-              className="flex-1 sm:flex-initial px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl text-xs shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 hover:scale-[1.01]"
-            >
-              <Compass className="w-4 h-4 text-emerald-200" />
-              <span>Explore Companions</span>
             </button>
           </div>
         </div>

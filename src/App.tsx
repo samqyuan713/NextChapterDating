@@ -3253,10 +3253,6 @@ export default function App() {
               }}
               onOpenSubscriptionModal={() => setShowSubscriptionModal(true)}
               onOpenVault={() => setIsVaultOpen(true)}
-              onGoToDiscovery={() => {
-                setActiveTab("gardens");
-                scrollToTop("smooth");
-              }}
               userLocation={userLocation}
               admirerCount={admirers.length}
               emailVerified={isEmailVerified}
