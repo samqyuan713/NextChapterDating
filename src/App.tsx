@@ -3322,10 +3322,8 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 w-full max-w-full min-w-0">
-                {/* Form Column */}
-                <div className="lg:col-span-2 space-y-6 min-w-0">
-              <div className="bg-white border border-amber-100 rounded-3xl p-4 sm:p-7 md:p-8 shadow-sm min-w-0 overflow-hidden">
+              <div className="space-y-6 w-full max-w-full min-w-0">
+                <div className="bg-white border border-amber-100 rounded-3xl p-4 sm:p-7 md:p-8 shadow-sm min-w-0 overflow-hidden">
                 <div className="flex items-center gap-3 border-b border-amber-50 pb-4 mb-6">
                   <span className="p-2 rounded-xl bg-rose-50 text-rose-600">
                     <PenSquare className="w-5 h-5" />
@@ -4246,83 +4244,7 @@ export default function App() {
                 </div>
               </div>
             </div>
-
-            {/* Profile Preview Column */}
-            <div className="lg:col-span-1 min-w-0">
-              <div className="bg-gradient-to-b from-amber-50 to-amber-100 border border-amber-100/80 rounded-3xl p-4 sm:p-6 shadow-sm sticky top-6">
-                <h3 className="text-sm font-bold text-amber-900 uppercase tracking-widest text-center border-b border-amber-200/50 pb-3 mb-6">Your Profile Preview</h3>
-                
-                <div className="flex flex-col items-center text-center">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-amber-200 to-rose-200 flex items-center justify-center text-4xl shadow-md mb-4 border-2 border-white">
-                    ☕
-                  </div>
-                  
-                  <h4 className="font-serif text-xl font-bold text-amber-900">
-                    {userProfile.name || "Companion"}, {userProfile.age || "60"}
-                  </h4>
-                  
-                  <div className="flex items-center gap-1 text-xs text-amber-700/90 mt-1 font-medium">
-                    <MapPin className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>{userProfile.location || "Singapore"}</span>
-                  </div>
-
-                  <span className="mt-3 text-xs px-3 py-1 bg-white/80 rounded-full border border-amber-200/50 text-amber-800 font-bold tracking-wide">
-                    {userProfile.relationshipGoal}
-                  </span>
-
-                  <div className="mt-6 text-left border-t border-amber-200/30 pt-5 w-full">
-                    <h5 className="text-[10px] font-bold text-amber-900 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-                      <FileText className="w-3 h-3 text-amber-700" />
-                      Biography
-                    </h5>
-                    <p className="text-xs text-amber-800/90 leading-relaxed italic bg-white/40 p-3 sm:p-4 rounded-2xl border border-white/60 break-words">
-                      "{userProfile.bio || "No biography details written yet. Click Refine with AI to build one!"}"
-                    </p>
-                  </div>
-
-                  <div className="mt-5 w-full text-left">
-                    <h5 className="text-[10px] font-bold text-amber-900 uppercase tracking-widest mb-2">Interests Listed</h5>
-                    <div className="flex flex-wrap gap-1.5">
-                      {userProfile.interests.map((i) => (
-                        <span key={i} className="text-[10px] px-2 py-0.5 bg-white/60 rounded-md text-amber-900 font-medium border border-amber-200/20">
-                          {i}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-5 border-t border-amber-200/40 text-center space-y-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setProfileViewMode("preview");
-                      scrollToTop("smooth");
-                    }}
-                    className="w-full py-2.5 px-4 rounded-xl bg-white border border-amber-300 hover:bg-amber-50 text-amber-950 font-bold transition-all text-xs cursor-pointer shadow-2xs flex items-center justify-center gap-2"
-                  >
-                    <Eye className="w-3.5 h-3.5 text-amber-700" />
-                    <span>Return to Full Preview</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setProfileSaveSuccess(true);
-                      setTimeout(() => setProfileSaveSuccess(false), 3000);
-                      setActiveTab("gardens");
-                      scrollToTop("smooth");
-                      saveUserProfile(userProfile).catch(console.error);
-                    }}
-                    className="w-full py-3 px-4 rounded-xl bg-amber-950 hover:bg-amber-900 text-white font-semibold transition-all text-xs cursor-pointer shadow-sm flex items-center justify-center gap-2"
-                  >
-                    <Compass className="w-4 h-4 text-emerald-400" />
-                    <span>Save & Look for Alignments Now</span>
-                  </button>
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
       )
     ) : activeTab === "conversations" ? (
           <ConversationCenterPanel
