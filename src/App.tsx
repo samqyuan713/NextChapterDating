@@ -3299,19 +3299,21 @@ export default function App() {
                         const leak = detectPlatformLeakage(userProfile.bio);
                         if (leak.isLeak) {
                           setBioPolishError(`Safety Notice: ${leak.label} detected in your Story/Bio. ${leak.reason}`);
-                          alert(`⚠️ Safety Notice: ${leak.label} detected in your Story/Bio.\n\n${leak.reason}`);
+                          setProfileSaveError(`Safety Notice: ${leak.label} detected in your Story/Bio. ${leak.reason}`);
                           return;
                         }
                       }
                       const res = await saveUserProfile(userProfile);
                       if (res.success) {
                         setProfileSaveSuccess(true);
+                        setProfileSaveError(null);
                         setTimeout(() => setProfileSaveSuccess(false), 3000);
                         setProfileViewMode("preview");
                         scrollToTop("smooth");
                       } else {
-                        setBioPolishError(res.error || "Failed to save profile.");
-                        alert(res.error || "Failed to save profile.");
+                        setProfileSaveSuccess(false);
+                        setProfileSaveError(res.error || "Could not reach database server. Your changes are saved safely on device.");
+                        setTimeout(() => setProfileSaveError(null), 8000);
                       }
                     }}
                     className="px-4 py-2 bg-amber-950 hover:bg-amber-900 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
@@ -4196,11 +4198,21 @@ export default function App() {
                       <button
                         type="button"
                         onClick={async () => {
+                          if (userProfile?.bio) {
+                            const leak = detectPlatformLeakage(userProfile.bio);
+                            if (leak.isLeak) {
+                              setBioPolishError(`Safety Notice: ${leak.label} detected in your Story/Bio. ${leak.reason}`);
+                              setProfileSaveError(`Safety Notice: ${leak.label} detected in your Story/Bio. ${leak.reason}`);
+                              return;
+                            }
+                          }
                           const res = await saveUserProfile(userProfile);
                           if (res.success) {
                             setProfileSaveSuccess(true);
                             setProfileSaveError(null);
-                            setTimeout(() => setProfileSaveSuccess(false), 3500);
+                            setTimeout(() => setProfileSaveSuccess(false), 3000);
+                            setProfileViewMode("preview");
+                            scrollToTop("smooth");
                           } else {
                             setProfileSaveSuccess(false);
                             setProfileSaveError(res.error || "Could not reach database server. Your changes are saved safely on device.");
@@ -4209,23 +4221,7 @@ export default function App() {
                         }}
                         className="px-5 py-2.5 bg-amber-950 hover:bg-amber-900 text-white font-bold rounded-xl transition-all shadow-sm text-xs cursor-pointer flex items-center justify-center gap-1.5"
                       >
-                        <Save className="w-4 h-4" />
-                        <span>Save Settings</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          const res = await saveUserProfile(userProfile);
-                          if (res.success) {
-                            setProfileSaveSuccess(true);
-                            setTimeout(() => setProfileSaveSuccess(false), 3000);
-                          }
-                          setProfileViewMode("preview");
-                          scrollToTop("smooth");
-                        }}
-                        className="px-5 py-2.5 bg-amber-900 hover:bg-amber-950 text-white font-bold rounded-xl transition-all shadow-sm text-xs cursor-pointer flex items-center justify-center gap-1.5"
-                      >
-                        <Eye className="w-4 h-4 text-amber-200" />
+                        <Save className="w-4 h-4 text-amber-200" />
                         <span>Save & View Profile</span>
                       </button>
                     </div>
