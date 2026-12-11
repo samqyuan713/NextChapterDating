@@ -3343,7 +3343,7 @@ export default function App() {
                       type="text"
                       value={userProfile.name}
                       onChange={(e) => setUserProfile({ ...userProfile, name: e.target.value })}
-                      className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-4 py-3 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full max-w-[260px] bg-amber-50/40 border border-amber-100 rounded-xl px-3.5 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
                     />
                   </div>
 
@@ -3353,12 +3353,12 @@ export default function App() {
                       type="number"
                       value={userProfile.age}
                       onChange={(e) => setUserProfile({ ...userProfile, age: Number(e.target.value) })}
-                      className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-4 py-3 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-28 bg-amber-50/40 border border-amber-100 rounded-xl px-3.5 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
                     />
                   </div>
 
-                  <div className="space-y-2 min-w-0">
-                    <div className="flex justify-between items-center">
+                  <div className="space-y-2 min-w-0 max-w-[380px]">
+                    <div className="flex justify-between items-center gap-2">
                       <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest">
                         Current Location & GPS
                       </label>
@@ -3405,7 +3405,7 @@ export default function App() {
                         }
                       }}
                       placeholder="e.g. Singapore, Kuala Lumpur, Tokyo"
-                      className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-4 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full max-w-[320px] bg-amber-50/40 border border-amber-100 rounded-xl px-3.5 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
                     />
                     <div className="pt-2 border-t border-amber-100/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-amber-800">
                       <div className="flex items-center gap-1.5 font-medium truncate min-w-0">
@@ -3469,7 +3469,7 @@ export default function App() {
                     <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-2">Relationship Focus</label>
                     <input
                       type="text"
-                      className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-4 py-3 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full max-w-[340px] bg-amber-50/40 border border-amber-100 rounded-xl px-3.5 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
                       value={userProfile.relationshipGoal}
                       onChange={(e) => setUserProfile({ ...userProfile, relationshipGoal: e.target.value })}
                       placeholder="e.g. Companionship, Shared Travels Close Friends"
@@ -3489,9 +3489,9 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                  <div className="flex flex-wrap items-start gap-x-7 gap-y-4">
                     {/* Height */}
-                    <div>
+                    <div className="w-44 max-w-full">
                       <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5 flex items-center gap-1">
                         <Ruler className="w-3.5 h-3.5 text-amber-700" />
                         <span>Height</span>
@@ -3510,7 +3510,7 @@ export default function App() {
                     </div>
 
                     {/* Weight */}
-                    <div>
+                    <div className="w-48 max-w-full">
                       <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5 flex items-center gap-1">
                         <Scale className="w-3.5 h-3.5 text-amber-700" />
                         <span>Weight</span>
@@ -3531,7 +3531,7 @@ export default function App() {
                     </div>
 
                     {/* Gender */}
-                    <div>
+                    <div className="w-52 max-w-full">
                       <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5">Gender</label>
                       <select
                         value={userProfile.gender || "Male"}
@@ -3545,7 +3545,7 @@ export default function App() {
                     </div>
 
                     {/* Education Level */}
-                    <div>
+                    <div className="w-64 max-w-full">
                       <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5 flex items-center gap-1">
                         <GraduationCap className="w-3.5 h-3.5 text-amber-700" />
                         <span>Education Level</span>
@@ -3566,7 +3566,7 @@ export default function App() {
                     </div>
 
                     {/* Occupation / Vocation & Life Experience */}
-                    <div className="sm:col-span-2 space-y-2">
+                    <div className="w-full sm:w-[340px] max-w-full space-y-1.5">
                       <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest flex items-center gap-1">
                         <Briefcase className="w-3.5 h-3.5 text-amber-700" />
                         <span>Vocation & Life Experience</span>
@@ -3581,8 +3581,8 @@ export default function App() {
                   </div>
 
                   {/* Lifestyle Habits (Drinking, Smoking, Exercise) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-amber-50">
-                    <div>
+                  <div className="flex flex-wrap items-start gap-x-7 gap-y-4 mt-5 pt-4 border-t border-amber-50">
+                    <div className="w-56 max-w-full">
                       <label className="block text-[11px] font-bold text-amber-850 uppercase tracking-wider mb-1.5">
                         🍷 Drinking
                       </label>
@@ -3597,7 +3597,7 @@ export default function App() {
                       </select>
                     </div>
 
-                    <div>
+                    <div className="w-44 max-w-full">
                       <label className="block text-[11px] font-bold text-amber-850 uppercase tracking-wider mb-1.5">
                         🚭 Smoking
                       </label>
@@ -3612,7 +3612,7 @@ export default function App() {
                       </select>
                     </div>
 
-                    <div>
+                    <div className="w-56 max-w-full">
                       <label className="block text-[11px] font-bold text-amber-850 uppercase tracking-wider mb-1.5">
                         🌿 Exercise & Activity
                       </label>
@@ -3703,7 +3703,7 @@ export default function App() {
                   </div>
 
                   {/* Custom Hobby Input */}
-                  <div className="flex items-center gap-2 mb-4">
+                  <div className="flex flex-wrap items-center gap-2 mb-4">
                     <input
                       type="text"
                       value={customHobbyInput}
@@ -3715,7 +3715,7 @@ export default function App() {
                         }
                       }}
                       placeholder="Add custom hobby (e.g. Photography, Tea Tasting, Cycling)..."
-                      className="flex-1 bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2 text-amber-950 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium"
+                      className="w-full sm:w-80 max-w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2 text-amber-950 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium"
                     />
                     <button
                       type="button"
