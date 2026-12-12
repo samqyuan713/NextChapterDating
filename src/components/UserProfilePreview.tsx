@@ -120,31 +120,22 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+        <div className="flex items-center shrink-0">
           {/* Segmented Mode Indicator */}
           <div className="inline-flex rounded-xl bg-amber-100/70 p-1 border border-amber-200 text-xs font-semibold">
-            <span className="px-3 py-1.5 rounded-lg bg-white text-amber-950 shadow-2xs font-bold flex items-center gap-1.5">
+            <span className="px-3.5 py-1.5 rounded-lg bg-white text-amber-950 shadow-2xs font-bold flex items-center gap-1.5">
               <Eye className="w-3.5 h-3.5 text-amber-700" />
               <span>Preview</span>
             </span>
             <button
               type="button"
               onClick={onEdit}
-              className="px-3 py-1.5 rounded-lg text-amber-800 hover:text-amber-950 transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-lg text-amber-800 hover:text-amber-950 hover:bg-white/60 transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <PenSquare className="w-3.5 h-3.5 text-amber-700" />
-              <span>Edit</span>
+              <span>Edit Profile</span>
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={onEdit}
-            className="px-4 sm:px-5 py-2.5 rounded-xl bg-amber-950 hover:bg-amber-900 text-white font-bold text-xs shadow-sm transition-all cursor-pointer flex items-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
-          >
-            <PenSquare className="w-4 h-4 text-amber-300" />
-            <span>Edit Profile & Story</span>
-          </button>
         </div>
       </div>
 
@@ -488,22 +479,11 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
           </div>
         )}
 
-        {/* Bottom Actions Row */}
-        <div className="pt-4 border-t border-amber-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+        {/* Bottom Footer Note */}
+        <div className="pt-4 border-t border-amber-200/80 flex items-center justify-between gap-3">
           <p className="text-xs text-amber-800 font-medium">
             Changes saved will update in real time across the Salon deck and Cloud sync.
           </p>
-
-          <div className="flex items-center gap-2.5 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={onEdit}
-              className="flex-1 sm:flex-initial px-5 py-2.5 bg-amber-950 hover:bg-amber-900 text-white font-bold rounded-xl text-xs shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 hover:scale-[1.01]"
-            >
-              <PenSquare className="w-4 h-4 text-amber-300" />
-              <span>Edit Profile Details</span>
-            </button>
-          </div>
         </div>
       </div>
     </div>
