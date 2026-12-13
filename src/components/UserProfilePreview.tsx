@@ -247,13 +247,6 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
               <Volume2 className="w-4 h-4 text-amber-700" />
               <span>Voice of the Chapter • Audio Greeting</span>
             </h3>
-            <button
-              type="button"
-              onClick={onEdit}
-              className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 hover:underline transition-all cursor-pointer"
-            >
-              Change Voice Note ✏️
-            </button>
           </div>
           <VoiceGreetingPlayer
             greeting={defaultVoiceGreeting}
@@ -271,13 +264,6 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
               <FileText className="w-4 h-4 text-amber-700" />
               <span>About My Life Chapter & Reflections</span>
             </h3>
-            <button
-              type="button"
-              onClick={onEdit}
-              className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 hover:underline transition-all cursor-pointer"
-            >
-              Edit Story ✏️
-            </button>
           </div>
 
           <div className="bg-white/90 border border-amber-200/80 rounded-2xl p-5 sm:p-6 shadow-2xs relative">
@@ -298,13 +284,6 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
               <Sparkles className="w-4 h-4 text-amber-600" />
               <span>Simple Pleasures & Hobbies ({userProfile.interests.length})</span>
             </h3>
-            <button
-              type="button"
-              onClick={onEdit}
-              className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 hover:underline transition-all cursor-pointer"
-            >
-              Add / Remove ✏️
-            </button>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -319,7 +298,7 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
                 </span>
               ))
             ) : (
-              <p className="text-xs text-amber-700 italic">No hobbies added yet. Click Edit to add some!</p>
+              <p className="text-xs text-amber-700 italic">No hobbies added yet. Switch to Edit Profile above to add some!</p>
             )}
           </div>
         </div>
@@ -331,13 +310,6 @@ export const UserProfilePreview: React.FC<UserProfilePreviewProps> = ({
               <User className="w-4 h-4 text-amber-700" />
               <span>Essential Bio-Data & Lifestyle</span>
             </h3>
-            <button
-              type="button"
-              onClick={onEdit}
-              className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 hover:underline transition-all cursor-pointer"
-            >
-              Edit Bio-Data ✏️
-            </button>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
