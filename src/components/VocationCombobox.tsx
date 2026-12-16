@@ -115,7 +115,7 @@ export const VocationCombobox: React.FC<VocationComboboxProps> = ({
           }}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="w-full bg-amber-50/40 border border-amber-100 rounded-xl pl-3 pr-16 py-2.5 text-amber-900 placeholder:text-amber-600/60 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium transition-all"
+          className="w-full bg-stone-50/70 border border-stone-200 rounded-xl pl-3 pr-16 py-2 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-400 focus:bg-white text-xs font-medium transition-all"
         />
         <div className="absolute right-1.5 flex items-center gap-0.5">
           {value && (
@@ -124,7 +124,7 @@ export const VocationCombobox: React.FC<VocationComboboxProps> = ({
               onClick={handleClear}
               aria-label="Clear vocation"
               title="Clear text"
-              className="p-1.5 rounded-lg text-amber-600 hover:text-amber-900 hover:bg-amber-100/70 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-stone-400 hover:text-stone-900 hover:bg-stone-100 transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -142,7 +142,7 @@ export const VocationCombobox: React.FC<VocationComboboxProps> = ({
             }}
             aria-label="Toggle vocation presets"
             title="Browse preset vocations"
-            className="p-1.5 rounded-lg text-amber-700 hover:text-amber-950 hover:bg-amber-100/70 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors cursor-pointer"
           >
             <ChevronDown
               className={`w-4 h-4 transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
@@ -154,7 +154,7 @@ export const VocationCombobox: React.FC<VocationComboboxProps> = ({
       {isOpen && (
         <div
           role="listbox"
-          className="absolute z-30 left-0 right-0 mt-1.5 bg-white border border-amber-200 rounded-xl shadow-lg max-h-60 overflow-y-auto py-1"
+          className="absolute z-30 left-0 right-0 mt-1.5 bg-white border border-stone-200 rounded-xl shadow-lg max-h-60 overflow-y-auto py-1"
         >
           {query && !isExactPreset && (
             <button
@@ -163,10 +163,10 @@ export const VocationCombobox: React.FC<VocationComboboxProps> = ({
                 setIsOpen(false);
                 setIsFiltering(false);
               }}
-              className="w-full text-left px-3 py-2 text-xs font-semibold text-amber-950 bg-amber-50/80 hover:bg-amber-100/70 border-b border-amber-100 flex items-center justify-between gap-2 cursor-pointer"
+              className="w-full text-left px-3 py-2 text-xs font-semibold text-stone-900 bg-stone-50 hover:bg-stone-100 border-b border-stone-100 flex items-center justify-between gap-2 cursor-pointer"
             >
               <span className="truncate">Use custom: &ldquo;{value.trim()}&rdquo;</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 shrink-0">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-500 shrink-0">
                 Keep
               </span>
             </button>
@@ -188,19 +188,19 @@ export const VocationCombobox: React.FC<VocationComboboxProps> = ({
                   }}
                   className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                     isHighlighted
-                      ? "bg-amber-100 text-amber-950 font-semibold"
+                      ? "bg-stone-100 text-stone-900 font-semibold"
                       : isSelected
-                        ? "bg-amber-50 text-amber-950 font-semibold"
-                        : "text-amber-900 hover:bg-amber-50/80 font-medium"
+                        ? "bg-stone-50 text-stone-900 font-semibold"
+                        : "text-stone-700 hover:bg-stone-50 font-medium"
                   }`}
                 >
                   <span className="truncate">{preset}</span>
-                  {isSelected && <Check className="w-3.5 h-3.5 text-amber-700 shrink-0" />}
+                  {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
                 </button>
               );
             })
           ) : (
-            <div className="px-3 py-2.5 text-xs text-amber-700 italic">
+            <div className="px-3 py-2.5 text-xs text-stone-500 italic">
               No matching presets — press Enter or click outside to keep your custom entry.
             </div>
           )}

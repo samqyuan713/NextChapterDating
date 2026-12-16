@@ -2423,56 +2423,53 @@ export default function App() {
 
   if (loadingAuth) {
     return (
-      <div id="loading-screen" className="min-h-screen bg-[#FBF9F6] text-amber-950 font-sans flex flex-col justify-center items-center">
-        <Loader2 className="w-10 h-10 animate-spin text-amber-700" />
-        <p className="text-xs text-amber-800 font-semibold mt-3">Connecting with secure Next Chapter networks...</p>
+      <div id="loading-screen" className="min-h-screen bg-[#F8F7F4] text-stone-900 font-sans flex flex-col justify-center items-center">
+        <Loader2 className="w-8 h-8 animate-spin text-stone-700" />
+        <p className="text-xs text-stone-600 font-medium mt-3">Connecting with Next Chapter...</p>
       </div>
     );
   }
 
   if (!isRegistered) {
     return (
-      <div id="next-chapter-app" className="min-h-screen bg-[#FBF9F6] text-amber-950 font-sans selection:bg-amber-200 selection:text-amber-900 flex flex-col justify-between">
-        <div id="top-accent-bar" className="h-2 bg-gradient-to-r from-amber-200 via-rose-300 to-emerald-200 w-full" />
-        
-        <main className="flex-1 max-w-4xl mx-auto px-4 py-8 md:py-16 flex flex-col items-center justify-center w-full">
-          {/* Logo Brand Title */}
+      <div id="next-chapter-app" className="min-h-screen bg-[#F8F7F4] text-stone-900 font-sans selection:bg-stone-200 selection:text-stone-900 flex flex-col justify-between">
+        <main className="flex-1 max-w-5xl mx-auto px-4 py-8 md:py-16 flex flex-col items-center justify-center w-full">
+          {/* Brand Title */}
           <div className="text-center mb-8 animate-fade-in">
-            <div id="brand-emblem-onboarding" className="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-rose-500 shadow-md mx-auto mb-4">
-              <Heart className="w-8 h-8 fill-rose-100 animate-pulse" />
+            <div id="brand-emblem-onboarding" className="w-14 h-14 rounded-2xl bg-stone-900 text-rose-400 flex items-center justify-center shadow-sm mx-auto mb-4">
+              <Heart className="w-7 h-7 fill-rose-400/20" />
             </div>
-            <h1 className="font-serif text-4xl font-bold tracking-tight text-amber-950">Next Chapter</h1>
-            <p className="text-sm text-amber-800 tracking-wide font-medium mt-1">Warm Companion Connection for Mature Hearts</p>
-            <div className="h-0.5 w-16 bg-gradient-to-r from-amber-200 via-rose-300 to-emerald-200 mx-auto mt-4" />
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-stone-900">Next Chapter</h1>
+            <p className="text-sm text-stone-600 font-medium mt-1.5">Warm Companion Connection for Mature Hearts</p>
           </div>
 
           {!fbUser ? (
             /* STEP 1: ACCOUNT REGISTRATION / LOGIN VIEW */
-            <div className="w-full max-w-md bg-white border border-amber-100 rounded-3xl p-6 md:p-8 shadow-md animate-scale-up space-y-6">
-              <div className="text-center space-y-1.5">
-                <h2 className="text-2xl font-serif font-bold text-amber-900">
+            <div className="w-full max-w-md bg-white border border-stone-200/90 rounded-2xl p-6 md:p-8 shadow-xs animate-scale-up space-y-6">
+              <div className="text-center space-y-1">
+                <h2 className="text-2xl font-serif font-semibold text-stone-900">
                   {authMode === "register" ? "Create Account" : "Welcome Back"}
                 </h2>
-                <p className="text-xs text-amber-700">
+                <p className="text-xs text-stone-600">
                   {authMode === "register" 
                     ? "Establish private credentials to safeguard your personal profile." 
-                    : "Enter your email and password to log back in."
+                    : "Enter your email and password to sign back in."
                   }
                 </p>
               </div>
 
               {/* Tab Selector */}
-              <div className="grid grid-cols-2 bg-amber-50/50 p-1 rounded-xl border border-amber-100">
+              <div className="grid grid-cols-2 bg-stone-100 p-1 rounded-xl border border-stone-200/70">
                 <button
                   type="button"
                   onClick={() => {
                     setAuthMode("register");
                     setAuthError("");
                   }}
-                  className={`py-2 rounded-lg text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 ${
+                  className={`py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
                     authMode === "register"
-                      ? "bg-white text-amber-900 shadow-sm border border-amber-100"
-                      : "text-amber-800 hover:text-amber-900"
+                      ? "bg-white text-stone-900 shadow-2xs border border-stone-200/60"
+                      : "text-stone-600 hover:text-stone-900"
                   }`}
                 >
                   <UserPlus className="w-3.5 h-3.5" />
@@ -2484,10 +2481,10 @@ export default function App() {
                     setAuthMode("login");
                     setAuthError("");
                   }}
-                  className={`py-2 rounded-lg text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 ${
+                  className={`py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
                     authMode === "login"
-                      ? "bg-white text-amber-900 shadow-sm border border-amber-100"
-                      : "text-amber-800 hover:text-amber-900"
+                      ? "bg-white text-stone-900 shadow-2xs border border-stone-200/60"
+                      : "text-stone-600 hover:text-stone-900"
                   }`}
                 >
                   <LogIn className="w-3.5 h-3.5" />
@@ -2496,7 +2493,7 @@ export default function App() {
               </div>
 
               {authError && (
-                <div className="bg-red-50 border border-red-100 text-red-700 px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-start gap-2 animate-fade-in">
+                <div className="bg-red-50 border border-red-200 text-red-700 px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-start gap-2 animate-fade-in">
                   <BadgeAlert className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                   <span>{authError}</span>
                 </div>
@@ -2504,38 +2501,38 @@ export default function App() {
 
               <form onSubmit={authMode === "register" ? handleRegister : handleLogin} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest">Email Address</label>
+                  <label className="block text-xs font-semibold text-stone-700">Email Address</label>
                   <div className="relative">
-                    <User className="absolute left-3.5 top-3.5 w-4 h-4 text-amber-700/60" />
+                    <User className="absolute left-3.5 top-3 w-4 h-4 text-stone-400" />
                     <input
                       type="email"
                       required
                       value={authUsername}
                       onChange={(e) => setAuthUsername(e.target.value)}
                       placeholder="e.g. samuel@example.com"
-                      className="w-full bg-amber-50/40 border border-amber-100 rounded-xl pl-10 pr-4 py-3 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full bg-stone-50/70 border border-stone-200 rounded-xl pl-10 pr-4 py-2.5 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest">Password</label>
+                  <label className="block text-xs font-semibold text-stone-700">Password</label>
                   <div className="relative">
-                    <KeyRound className="absolute left-3.5 top-3.5 w-4 h-4 text-amber-700/60" />
+                    <KeyRound className="absolute left-3.5 top-3 w-4 h-4 text-stone-400" />
                     <input
                       type="password"
                       required
                       value={authPassword}
                       onChange={(e) => setAuthPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-amber-50/40 border border-amber-100 rounded-xl pl-10 pr-4 py-3 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full bg-stone-50/70 border border-stone-200 rounded-xl pl-10 pr-4 py-2.5 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm"
                     />
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 bg-amber-950 hover:bg-amber-900 text-white font-semibold rounded-xl transition-all shadow-md text-xs cursor-pointer flex items-center justify-center gap-2 mt-6"
+                  className="w-full py-2.5 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-xl transition-all shadow-xs text-xs cursor-pointer flex items-center justify-center gap-2 mt-5"
                 >
                   {authMode === "register" ? (
                     <>
@@ -2552,26 +2549,26 @@ export default function App() {
               </form>
 
               {/* Google Sign-In and Quick test buttons */}
-              <div className="pt-4 border-t border-amber-50 text-center space-y-3">
+              <div className="pt-4 border-t border-stone-100 text-center space-y-3">
                 <button
                   type="button"
                   onClick={handleGoogleSignIn}
-                  className="w-full py-2.5 bg-white hover:bg-amber-50 text-amber-900 font-semibold rounded-xl border border-amber-200 transition-all text-xs cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-2.5 bg-white hover:bg-stone-50 text-stone-800 font-semibold rounded-xl border border-stone-200 transition-all text-xs cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Globe2 className="w-4 h-4 text-rose-500" />
                   <span>Continue with Google</span>
                 </button>
 
-                <div className="flex flex-col items-center justify-center pt-1.5">
-                  <p className="text-[10px] text-amber-700/75 mb-1.5">
-                    For Instant Testing:
+                <div className="flex flex-col items-center justify-center pt-1">
+                  <p className="text-[11px] text-stone-500 mb-1.5">
+                    For instant testing:
                   </p>
                   <button
                     type="button"
                     onClick={handleAutofillTest}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100/85 text-amber-900 text-xs font-bold border border-amber-200 transition-all cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200/70 text-stone-800 text-xs font-semibold border border-stone-200 transition-all cursor-pointer"
                   >
-                    <Shield className="w-4 h-4 text-amber-700 fill-amber-100" />
+                    <Shield className="w-3.5 h-3.5 text-stone-700" />
                     <span>One-Click Test Guest Account</span>
                   </button>
                 </div>
@@ -2579,32 +2576,32 @@ export default function App() {
             </div>
           ) : !isEmailVerified ? (
             /* STEP 1.5: EMAIL VERIFICATION REQUIRED VIEW */
-            <div className="w-full max-w-lg bg-white border border-amber-100 rounded-3xl p-6 md:p-8 shadow-md animate-scale-up space-y-6 text-center">
-              <div className="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shadow-sm mx-auto">
-                <MailCheck className="w-8 h-8 text-amber-700" />
+            <div className="w-full max-w-lg bg-white border border-stone-200/90 rounded-2xl p-6 md:p-8 shadow-xs animate-scale-up space-y-6 text-center">
+              <div className="w-14 h-14 rounded-2xl bg-stone-100 border border-stone-200 flex items-center justify-center text-stone-700 mx-auto">
+                <MailCheck className="w-7 h-7 text-stone-700" />
               </div>
 
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-semibold">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                   <span>Account Verification Required</span>
                 </div>
-                <h2 className="text-2xl font-serif font-bold text-amber-950">Verify Your Email Address</h2>
-                <p className="text-xs sm:text-sm text-amber-800 max-w-md mx-auto">
+                <h2 className="text-2xl font-serif font-semibold text-stone-900">Verify Your Email Address</h2>
+                <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">
                   To keep our mature companionship network genuine, authentic, and safe for everyone, please confirm your email address before continuing.
                 </p>
               </div>
 
               {/* Target Email Box */}
-              <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 text-left">
-                <div className="text-[11px] font-bold text-amber-800 uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-amber-700" />
-                  <span>Verification link dispatched to:</span>
+              <div className="bg-stone-50 border border-stone-200/80 rounded-xl p-4 text-left">
+                <div className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5 text-stone-500" />
+                  <span>Verification link dispatched to</span>
                 </div>
-                <div className="text-sm font-semibold text-amber-950 break-all select-all font-mono">
+                <div className="text-sm font-semibold text-stone-900 break-all select-all font-mono">
                   {fbUser?.email || authUsername}
                 </div>
-                <p className="text-[11px] text-amber-700 mt-2">
+                <p className="text-[11px] text-stone-500 mt-2">
                   Please open your inbox (and check spam or junk folder if you don't see it right away), then click the link to confirm your account.
                 </p>
               </div>
@@ -2614,7 +2611,7 @@ export default function App() {
                 <div className={`px-4 py-3 rounded-xl text-xs font-medium flex items-start gap-2 text-left animate-fade-in ${
                   verificationStatusNotice.includes("verified") || verificationStatusNotice.includes("Success")
                     ? "bg-emerald-50 border border-emerald-200 text-emerald-800"
-                    : "bg-amber-50 border border-amber-200 text-amber-800"
+                    : "bg-amber-50 border border-amber-200 text-amber-900"
                 }`}>
                   {verificationStatusNotice.includes("verified") || verificationStatusNotice.includes("Success") ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -2631,11 +2628,11 @@ export default function App() {
                   type="button"
                   onClick={() => handleCheckVerification(true)}
                   disabled={isCheckingVerification}
-                  className="w-full py-3.5 bg-amber-950 hover:bg-amber-900 disabled:bg-amber-800 text-white font-semibold rounded-xl transition-all shadow-md text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3 bg-stone-900 hover:bg-stone-800 disabled:bg-stone-400 text-white font-semibold rounded-xl transition-all shadow-xs text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-2"
                 >
                   {isCheckingVerification ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-amber-200" />
+                      <Loader2 className="w-4 h-4 animate-spin text-stone-200" />
                       <span>Checking & Proceeding to Profile...</span>
                     </>
                   ) : (
@@ -2651,7 +2648,7 @@ export default function App() {
                     type="button"
                     onClick={handleResendVerification}
                     disabled={isResendingEmail || resendCooldown > 0}
-                    className="w-full sm:flex-1 py-2.5 bg-white hover:bg-amber-50 disabled:bg-stone-50 disabled:text-stone-400 text-amber-900 font-semibold rounded-xl border border-amber-200 transition-all text-xs cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full sm:flex-1 py-2.5 bg-white hover:bg-stone-50 disabled:bg-stone-50 disabled:text-stone-400 text-stone-800 font-semibold rounded-xl border border-stone-200 transition-all text-xs cursor-pointer flex items-center justify-center gap-2"
                   >
                     {isResendingEmail ? (
                       <>
@@ -2662,7 +2659,7 @@ export default function App() {
                       <span>Resend available in {resendCooldown}s</span>
                     ) : (
                       <>
-                        <RefreshCw className="w-3.5 h-3.5 text-amber-700" />
+                        <RefreshCw className="w-3.5 h-3.5 text-stone-600" />
                         <span>Resend Verification Email</span>
                       </>
                     )}
@@ -2671,7 +2668,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="w-full sm:w-auto px-4 py-2.5 bg-transparent hover:bg-rose-50 text-rose-800 hover:text-rose-900 font-medium rounded-xl border border-rose-200 transition-all text-xs cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full sm:w-auto px-4 py-2.5 bg-white hover:bg-rose-50 text-rose-700 hover:text-rose-800 font-medium rounded-xl border border-rose-200 transition-all text-xs cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Change Email / Sign Out</span>
@@ -2680,14 +2677,14 @@ export default function App() {
               </div>
 
               {/* Preview simulation fallback for local / sandbox testing */}
-              <div className="pt-4 border-t border-amber-100 flex flex-col items-center">
-                <p className="text-[11px] text-amber-700/80 mb-1.5">
-                  Testing in AI Studio preview environment?
+              <div className="pt-4 border-t border-stone-100 flex flex-col items-center">
+                <p className="text-[11px] text-stone-500 mb-1.5">
+                  Testing in preview environment?
                 </p>
                 <button
                   type="button"
                   onClick={handleSimulateVerification}
-                  className="text-xs text-amber-900 hover:text-amber-950 font-bold underline underline-offset-2 hover:opacity-80 transition-opacity cursor-pointer flex items-center gap-1"
+                  className="text-xs text-stone-800 hover:text-stone-950 font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity cursor-pointer flex items-center gap-1"
                 >
                   <Sparkles className="w-3 h-3 text-amber-600" />
                   <span>Simulate Instant Email Verification (Testing)</span>
@@ -2696,57 +2693,57 @@ export default function App() {
             </div>
           ) : (
             /* STEP 2: PROFILE GENERATION & CUSTOM DETAILS ONBOARDING */
-            <div className="w-full bg-white border border-amber-100 rounded-3xl p-6 md:p-10 shadow-md animate-scale-up space-y-8">
+            <div className="w-full bg-white border border-stone-200/90 rounded-2xl p-6 md:p-10 shadow-xs animate-scale-up space-y-8">
               <div className="text-center space-y-2">
-                <h2 className="text-2xl font-serif font-bold text-amber-900">Create Your Companion Story</h2>
-                <p className="text-sm text-amber-700 max-w-lg mx-auto">
-                  Welcome, <span className="font-semibold text-amber-950">{currentUser}</span>. Let's draft your background and simple interests. This profile matches you with companions seeking clean, quiet alignments.
+                <h2 className="text-2xl font-serif font-semibold text-stone-900">Create Your Companion Story</h2>
+                <p className="text-sm text-stone-600 max-w-lg mx-auto">
+                  Welcome, <span className="font-semibold text-stone-900">{currentUser}</span>. Let's draft your background and simple interests to match with thoughtful companions.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-amber-50">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-stone-100">
                 {/* Profile Details */}
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5">First / Display Name</label>
+                    <label className="block text-xs font-semibold text-stone-700 mb-1.5">First / Display Name</label>
                     <input
                       type="text"
                       value={userProfile?.name ?? ""}
                       onChange={(e) => setUserProfile((prev: any) => ({ ...(prev || {}), name: e.target.value }))}
                       placeholder="e.g. Samuel"
-                      className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-4 py-3 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-4 py-2.5 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5">Age</label>
+                      <label className="block text-xs font-semibold text-stone-700 mb-1.5">Age</label>
                       <input
                         type="number"
                         value={userProfile?.age || ""}
                         onChange={(e) => setUserProfile((prev: any) => ({ ...(prev || {}), age: Number(e.target.value) }))}
                         placeholder="e.g. 64"
-                        className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-4 py-3 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-4 py-2.5 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5">Location</label>
+                      <label className="block text-xs font-semibold text-stone-700 mb-1.5">Location</label>
                       <input
                         type="text"
                         value={userProfile?.location ?? ""}
                         onChange={(e) => setUserProfile((prev: any) => ({ ...(prev || {}), location: e.target.value }))}
                         placeholder="e.g. Singapore, Kuala Lumpur, Tokyo"
-                        className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-4 py-3 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-4 py-2.5 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5">Relationship Goal</label>
+                    <label className="block text-xs font-semibold text-stone-700 mb-1.5">Relationship Goal</label>
                     <select
                       value={userProfile?.relationshipGoal ?? "Companionship & Shared Outings"}
                       onChange={(e) => setUserProfile((prev: any) => ({ ...(prev || {}), relationshipGoal: e.target.value }))}
-                      className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-4 py-3 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-4 py-2.5 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm"
                     >
                       <option value="Companionship & Shared Outings">Companionship & Shared Outings</option>
                       <option value="Intellectual Depth & Conversation">Intellectual Depth & Conversation</option>
@@ -2760,22 +2757,22 @@ export default function App() {
                 <div className="space-y-4">
                   <div>
                     <div className="flex justify-between items-center mb-1.5">
-                      <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest">About Me (Write a raw draft)</label>
+                      <label className="block text-xs font-semibold text-stone-700">About Me (Draft)</label>
                       <button
                         type="button"
                         onClick={handlePolishBio}
                         disabled={isPolishingBio || !userProfile?.bio}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10px] font-semibold border border-amber-200 transition-all cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200/70 text-stone-800 text-[11px] font-semibold border border-stone-200 transition-all cursor-pointer disabled:opacity-50"
                       >
                         {isPolishingBio ? (
                           <>
-                            <Loader2 className="w-3 h-3 animate-spin text-amber-700" />
-                            <span>AI writing...</span>
+                            <Loader2 className="w-3 h-3 animate-spin text-stone-600" />
+                            <span>Refining...</span>
                           </>
                         ) : (
                           <>
-                            <Sparkles className="w-3 h-3 text-amber-900 fill-amber-300" />
-                            <span>AI Polish</span>
+                            <Sparkles className="w-3 h-3 text-amber-600" />
+                            <span>Refine Bio</span>
                           </>
                         )}
                       </button>
@@ -2786,7 +2783,7 @@ export default function App() {
                       value={userProfile?.bio ?? ""}
                       onChange={(e) => setUserProfile((prev: any) => ({ ...(prev || {}), bio: e.target.value }))}
                       placeholder="Describe how you enjoy slow days, museum walks, or quiet morning reads..."
-                      className="w-full bg-amber-50/40 border border-amber-100 rounded-2xl p-4 text-amber-950 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-xs leading-relaxed"
+                      className="w-full bg-stone-50/70 border border-stone-200 rounded-xl p-3.5 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-xs leading-relaxed"
                     />
                     {(() => {
                       const leak = userProfile?.bio ? detectPlatformLeakage(userProfile.bio) : { isLeak: false };
@@ -2795,7 +2792,7 @@ export default function App() {
                           <div className="mt-2 flex items-start gap-2 text-xs bg-rose-50 border border-rose-200 p-2.5 rounded-xl text-rose-800 animate-fade-in">
                             <ShieldAlert className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
                             <div>
-                              <p className="font-bold text-[11px]">⚠️ Contact Information Restricted ({leak.label})</p>
+                              <p className="font-semibold text-[11px]">Contact Information Restricted ({leak.label})</p>
                               <p className="text-[10px] text-rose-700 leading-tight mt-0.5">{leak.reason}</p>
                             </div>
                           </div>
@@ -2811,8 +2808,8 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-2">Interests & Pleasures (Choose 3+)</label>
-                    <div className="flex flex-wrap gap-1.5 max-h-[110px] overflow-y-auto p-1 bg-amber-50/20 border border-amber-100/50 rounded-xl">
+                    <label className="block text-xs font-semibold text-stone-700 mb-2">Interests & Pleasures (Choose 3+)</label>
+                    <div className="flex flex-wrap gap-1.5 max-h-[110px] overflow-y-auto p-2 bg-stone-50/70 border border-stone-200/80 rounded-xl">
                       {INTERESTS_PRESETS.map((interest) => {
                         const isSelected = Array.isArray(userProfile?.interests) && userProfile.interests.includes(interest);
                         return (
@@ -2820,10 +2817,10 @@ export default function App() {
                             type="button"
                             key={interest}
                             onClick={() => handleToggleInterest(interest)}
-                            className={`text-[10px] px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
+                            className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
                               isSelected
-                                ? "bg-amber-950 border-amber-950 text-white font-semibold"
-                                : "bg-white border-amber-100 text-amber-800 hover:bg-amber-50"
+                                ? "bg-stone-900 border-stone-900 text-white font-medium"
+                                : "bg-white border-stone-200 text-stone-700 hover:bg-stone-100"
                             }`}
                           >
                             {interest}
@@ -2836,7 +2833,7 @@ export default function App() {
               </div>
 
               {/* Action buttons */}
-              <div className="pt-6 border-t border-amber-50 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="pt-6 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <button
                   type="button"
                   onClick={() => {
@@ -2856,7 +2853,7 @@ export default function App() {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                     saveUserProfile(defaultProfile).catch(console.error);
                   }}
-                  className="text-xs text-amber-700/80 hover:text-amber-950 underline font-medium transition-all cursor-pointer"
+                  className="text-xs text-stone-600 hover:text-stone-900 underline font-medium transition-all cursor-pointer"
                 >
                   Skip & Enter with standard guest details
                 </button>
@@ -2865,7 +2862,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="px-4 py-3.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold rounded-2xl transition-all border border-amber-200 text-xs cursor-pointer"
+                    className="px-4 py-2.5 bg-white hover:bg-stone-50 text-stone-700 font-semibold rounded-xl transition-all border border-stone-200 text-xs cursor-pointer"
                   >
                     Back to Sign In
                   </button>
@@ -2880,7 +2877,7 @@ export default function App() {
                       if (userProfile?.bio) {
                         const leak = detectPlatformLeakage(userProfile.bio);
                         if (leak.isLeak) {
-                          alert(`⚠️ Safety Notice: ${leak.label} detected in your About Me bio.\n\n${leak.reason}`);
+                          alert(`Safety Notice: ${leak.label} detected in your About Me bio.\n\n${leak.reason}`);
                           return;
                         }
                       }
@@ -2889,7 +2886,7 @@ export default function App() {
                       window.scrollTo({ top: 0, behavior: "smooth" });
                       saveUserProfile(userProfile).catch(console.error);
                     }}
-                    className="px-8 py-3.5 bg-amber-950 hover:bg-amber-900 text-white font-semibold rounded-2xl transition-all shadow-md text-xs cursor-pointer flex items-center justify-center gap-2"
+                    className="px-6 py-2.5 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-xl transition-all shadow-xs text-xs cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>Save Profile & Enter Next Chapter</span>
                     <ChevronRight className="w-4 h-4" />
@@ -2900,65 +2897,63 @@ export default function App() {
           )}
         </main>
 
-        <footer className="bg-[#FAF5EE] border-t border-amber-100 py-6 text-center text-[10px] text-amber-600/80">
-          Next Chapter Applet • Registered connections are stored locally with premium client-side safety measures.
+        <footer className="bg-white/70 border-t border-stone-200/80 py-4 text-center text-[11px] text-stone-500">
+          Next Chapter Dating · Thoughtful companionship for mature hearts
         </footer>
       </div>
     );
   }
 
   return (
-    <div id="next-chapter-app" className="h-screen max-h-screen flex flex-col overflow-hidden bg-[#FBF9F6] text-amber-950 font-sans selection:bg-amber-200 selection:text-amber-900">
-      {/* Decorative Warm Accent Border at very top */}
-      <div id="top-accent-bar" className="h-1.5 sm:h-2 bg-gradient-to-r from-amber-200 via-rose-300 to-emerald-200 w-full shrink-0" />
-
-      {/* Main navigation / brand header - Permanently fixed at top with crisp opaque surface */}
-      <header id="main-header" className="shrink-0 border-b border-amber-200/80 bg-white shadow-xs z-40 relative">
-        <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3">
+    <div id="next-chapter-app" className="h-screen max-h-screen flex flex-col overflow-hidden bg-[#F8F7F4] text-stone-900 font-sans selection:bg-stone-200 selection:text-stone-900">
+      {/* Main navigation / brand header - Clean studio frosted glass */}
+      <header id="main-header" className="shrink-0 border-b border-stone-200/80 bg-white/90 backdrop-blur-md z-40 relative">
+        <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3">
           <div className="flex justify-between items-center gap-3">
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <div id="brand-emblem" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-rose-500 shadow-sm shrink-0">
-                <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-rose-100" />
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div id="brand-emblem" className="w-9 h-9 rounded-xl bg-stone-900 text-rose-400 flex items-center justify-center shrink-0 shadow-2xs">
+                <Heart className="w-4 h-4 fill-rose-400/20" />
               </div>
-              <div>
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <h1 className="font-serif text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-amber-900 leading-tight">Next Chapter</h1>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <h1 className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-stone-900 leading-none truncate">
+                    Next Chapter
+                  </h1>
                   {userProfile?.isSubscribed ? (
-                    <span className="flex md:hidden items-center px-2 py-0.5 bg-amber-950 text-amber-200 border border-amber-800 rounded-full text-[8px] font-bold uppercase tracking-wider shadow-xs">
-                      👑 Premium
+                    <span className="flex md:hidden items-center px-2 py-0.5 bg-stone-900 text-amber-200 rounded-md text-[10px] font-semibold">
+                      Premium
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => setShowSubscriptionModal(true)}
-                      className="flex md:hidden items-center gap-1 px-2 py-0.5 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-full text-[8px] font-bold uppercase tracking-wider shadow-xs hover:from-amber-600 hover:to-amber-700 cursor-pointer transition-all border border-amber-600"
+                      className="flex md:hidden items-center gap-1 px-2 py-0.5 bg-stone-900 text-white rounded-md text-[10px] font-semibold hover:bg-stone-800 cursor-pointer transition-colors"
                     >
-                      <Sparkles className="w-2.5 h-2.5 text-amber-200 fill-amber-200 shrink-0" />
+                      <Sparkles className="w-2.5 h-2.5 text-amber-300 shrink-0" />
                       <span>Upgrade</span>
                     </button>
                   )}
                 </div>
-                <p className="text-[10px] sm:text-xs text-amber-700/80 tracking-wide font-medium truncate max-w-[190px] sm:max-w-none">Warm Companion Connection for Mature Hearts</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-3">
-              {/* Desktop Navigation - Fixed in header for md+ */}
-              <nav id="header-nav" className="hidden md:flex items-center bg-amber-50/50 p-1 rounded-xl border border-amber-100 gap-1">
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              {/* Desktop Navigation - Segmented studio bar */}
+              <nav id="header-nav" className="hidden md:flex items-center bg-stone-100/90 p-1 rounded-xl border border-stone-200/70 gap-0.5">
                 <button
                   id="tab-gardens"
                   onClick={() => {
                     setActiveTab("gardens");
                     scrollToTop("smooth");
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 cursor-pointer shrink-0 ${
                     activeTab === "gardens" || activeTab === "compass" || activeTab === "search"
-                      ? "bg-white text-amber-900 shadow-sm border border-amber-100"
-                      : "text-amber-800 hover:text-amber-900 hover:bg-white/40"
+                      ? "bg-white text-stone-900 shadow-2xs"
+                      : "text-stone-600 hover:text-stone-900 hover:bg-white/50"
                   }`}
                 >
                   <Compass className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Explore & Compass</span>
+                  <span>Explore</span>
                 </button>
                 <button
                   id="tab-conversations"
@@ -2966,14 +2961,14 @@ export default function App() {
                     setActiveTab("conversations");
                     scrollToTop("smooth");
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 cursor-pointer shrink-0 ${
                     activeTab === "conversations"
-                      ? "bg-white text-amber-900 shadow-sm border border-amber-100"
-                      : "text-amber-800 hover:text-amber-900 hover:bg-white/40"
+                      ? "bg-white text-stone-900 shadow-2xs"
+                      : "text-stone-600 hover:text-stone-900 hover:bg-white/50"
                   }`}
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-rose-500" />
-                  <span>1-on-1 Dialogue</span>
+                  <span>Dialogue</span>
                 </button>
                 <button
                   id="tab-storyroom"
@@ -2981,13 +2976,13 @@ export default function App() {
                     setActiveTab("storyroom");
                     scrollToTop("smooth");
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 cursor-pointer shrink-0 ${
                     activeTab === "storyroom"
-                      ? "bg-white text-amber-900 shadow-sm border border-amber-100"
-                      : "text-amber-800 hover:text-amber-900 hover:bg-white/40"
+                      ? "bg-white text-stone-900 shadow-2xs"
+                      : "text-stone-600 hover:text-stone-900 hover:bg-white/50"
                   }`}
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-blue-600" />
+                  <BookOpen className="w-3.5 h-3.5 text-sky-600" />
                   <span>Storyroom</span>
                 </button>
                 <button
@@ -2997,28 +2992,28 @@ export default function App() {
                     setProfileViewMode("preview");
                     scrollToTop("smooth");
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 cursor-pointer shrink-0 ${
                     activeTab === "my_profile"
-                      ? "bg-white text-amber-900 shadow-sm border border-amber-100"
-                      : "text-amber-800 hover:text-amber-900 hover:bg-white/40"
+                      ? "bg-white text-stone-900 shadow-2xs"
+                      : "text-stone-600 hover:text-stone-900 hover:bg-white/50"
                   }`}
                 >
-                  <User className="w-3.5 h-3.5 text-purple-500" />
-                  <span>My Profile & Bio</span>
+                  <User className="w-3.5 h-3.5 text-stone-700" />
+                  <span>My Profile</span>
                 </button>
               </nav>
 
-              <div className="flex items-center gap-1.5 sm:gap-2 sm:pl-3 sm:border-l sm:border-amber-100 shrink-0">
+              <div className="flex items-center gap-1.5 sm:pl-2.5 sm:border-l sm:border-stone-200/80 shrink-0">
                 {/* Salon Admirers Vault Button */}
                 <button
                   type="button"
                   onClick={() => setIsVaultOpen(true)}
-                  className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-amber-100 via-rose-50 to-rose-100 hover:from-amber-200 hover:to-rose-200 text-amber-950 rounded-full text-[11px] sm:text-xs font-bold border border-rose-200/90 shadow-2xs transition-all cursor-pointer shrink-0 active:scale-95"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 bg-stone-100 hover:bg-rose-50 text-stone-800 hover:text-rose-900 rounded-lg text-xs font-semibold border border-stone-200/80 transition-colors cursor-pointer shrink-0"
                   title="Salon Admirers Vault: Companions who liked your profile"
                 >
                   <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500 shrink-0" />
                   <span className="hidden sm:inline">Vault</span>
-                  <span className="bg-rose-600 text-white rounded-full px-1.5 py-0.2 text-[9px] font-bold">
+                  <span className="bg-rose-600 text-white rounded-md px-1.5 py-0.2 text-[10px] font-semibold tabular-nums">
                     {admirers.length}
                   </span>
                 </button>
@@ -3028,64 +3023,61 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setShowSubscriptionModal(true)}
-                    className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-amber-950 text-amber-200 border border-amber-800 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-xs cursor-pointer hover:bg-stone-900 transition-all shrink-0"
+                    className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 bg-stone-900 text-amber-200 rounded-lg text-xs font-semibold cursor-pointer hover:bg-stone-800 transition-colors shrink-0"
                     title="NextChapter Concierge Patron Active"
                   >
-                    <Crown className="w-3 h-3 text-amber-400 fill-amber-300 shrink-0" />
-                    <span>👑 Patron</span>
+                    <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                    <span>Patron</span>
                   </button>
                 ) : membershipTier === "club" ? (
                   <button
                     type="button"
                     onClick={() => setShowSubscriptionModal(true)}
-                    className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-emerald-950 text-emerald-100 border border-emerald-800 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-xs cursor-pointer hover:bg-stone-900 transition-all shrink-0"
+                    className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-semibold cursor-pointer hover:bg-emerald-900 transition-colors shrink-0"
                     title="NextChapter Club Member Active"
                   >
-                    <Sparkles className="w-3 h-3 text-emerald-400 fill-emerald-300 shrink-0" />
-                    <span>Club Member</span>
+                    <Sparkles className="w-3.5 h-3.5 text-emerald-200 shrink-0" />
+                    <span>Club</span>
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setShowSubscriptionModal(true)}
-                    className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-full text-[10px] font-bold uppercase tracking-wider shadow-xs hover:from-amber-600 hover:to-amber-700 cursor-pointer transition-all shrink-0 border border-amber-600"
+                    className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 bg-stone-900 text-white rounded-lg text-xs font-semibold hover:bg-stone-800 cursor-pointer transition-colors shrink-0"
                   >
-                    <Crown className="w-3 h-3 text-amber-200 fill-amber-200 shrink-0" />
+                    <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                     <span>Upgrade</span>
                   </button>
                 )}
 
-                <div className="hidden sm:flex flex-col text-right">
-                  <span className="text-[10px] font-bold text-amber-900 uppercase tracking-widest leading-none">Account</span>
-                  <div className="flex items-center gap-1.5 mt-0.5 justify-end">
-                    <span className="text-[11px] text-amber-700 font-medium">@{currentUser}</span>
-                    {isEmailVerified ? (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-md bg-emerald-100 text-emerald-800 text-[9px] font-bold border border-emerald-300" title="Email address verified">
-                        <ShieldCheck className="w-2.5 h-2.5 text-emerald-600" />
-                        <span>Verified</span>
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-900 text-[9px] font-bold border border-amber-300" title="Email pending verification">
-                        <BadgeAlert className="w-2.5 h-2.5 text-amber-700" />
-                        <span>Unverified</span>
-                      </span>
-                    )}
-                  </div>
+                <div className="hidden lg:flex items-center gap-1.5 px-2 py-1 text-xs text-stone-600 font-medium">
+                  <span className="truncate max-w-[110px]">@{currentUser}</span>
+                  {isEmailVerified ? (
+                    <span title="Email address verified" className="inline-flex items-center shrink-0">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    </span>
+                  ) : (
+                    <span title="Email pending verification" className="inline-flex items-center shrink-0">
+                      <BadgeAlert className="w-3.5 h-3.5 text-amber-600" />
+                    </span>
+                  )}
                 </div>
+
                 <button
                   id="header-settings-btn"
                   type="button"
                   onClick={() => setShowAppSettingsModal(true)}
                   title="App Settings"
                   aria-label="App Settings"
-                  className="p-1.5 sm:p-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 hover:text-amber-950 border border-amber-100 transition-all cursor-pointer flex items-center justify-center shrink-0"
+                  className="p-2 rounded-lg bg-white hover:bg-stone-100 text-stone-600 hover:text-stone-900 border border-stone-200/80 transition-colors cursor-pointer flex items-center justify-center shrink-0"
                 >
                   <Settings className="w-4 h-4" />
                 </button>
                 <button
                   onClick={handleSignOut}
                   title="Sign Out"
-                  className="p-1.5 sm:p-2 rounded-xl bg-amber-50 hover:bg-rose-50 text-amber-800 hover:text-rose-600 border border-amber-100 transition-all cursor-pointer flex items-center justify-center shrink-0"
+                  aria-label="Sign Out"
+                  className="p-2 rounded-lg bg-white hover:bg-rose-50 text-stone-600 hover:text-rose-600 border border-stone-200/80 transition-colors cursor-pointer flex items-center justify-center shrink-0"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -3093,10 +3085,10 @@ export default function App() {
             </div>
           </div>
 
-          {/* Mobile Navigation Tab Row - Fixed in top header: permanent position & size across all views */}
+          {/* Mobile Navigation Tab Row */}
           <nav
             id="mobile-header-nav"
-            className="flex md:hidden items-center bg-amber-50/70 p-1 rounded-xl border border-amber-200/70 gap-1 mt-2.5 shadow-2xs select-none w-full"
+            className="flex md:hidden items-center bg-stone-100/90 p-1 rounded-xl border border-stone-200/70 gap-1 mt-2.5 select-none w-full"
           >
             <button
               id="mobile-tab-gardens"
@@ -3105,13 +3097,13 @@ export default function App() {
                 setActiveTab("gardens");
                 scrollToTop("smooth");
               }}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 activeTab === "gardens" || activeTab === "compass" || activeTab === "search"
-                  ? "bg-amber-950 text-white shadow-xs"
-                  : "text-amber-900/80 hover:text-amber-950 hover:bg-amber-100/50"
+                  ? "bg-white text-stone-900 shadow-2xs"
+                  : "text-stone-600 hover:text-stone-900"
               }`}
             >
-              <Compass className={`w-3.5 h-3.5 ${activeTab === "gardens" || activeTab === "compass" || activeTab === "search" ? "text-emerald-400" : "text-emerald-700"}`} />
+              <Compass className={`w-3.5 h-3.5 ${activeTab === "gardens" || activeTab === "compass" || activeTab === "search" ? "text-emerald-600" : "text-stone-500"}`} />
               <span className="truncate">Explore</span>
             </button>
 
@@ -3122,13 +3114,13 @@ export default function App() {
                 setActiveTab("conversations");
                 scrollToTop("instant");
               }}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 activeTab === "conversations"
-                  ? "bg-amber-950 text-white shadow-xs"
-                  : "text-amber-900/80 hover:text-amber-950 hover:bg-amber-100/50"
+                  ? "bg-white text-stone-900 shadow-2xs"
+                  : "text-stone-600 hover:text-stone-900"
               }`}
             >
-              <MessageSquare className={`w-3.5 h-3.5 ${activeTab === "conversations" ? "text-rose-300" : "text-rose-600"}`} />
+              <MessageSquare className={`w-3.5 h-3.5 ${activeTab === "conversations" ? "text-rose-500" : "text-stone-500"}`} />
               <span className="truncate">Dialogue</span>
             </button>
 
@@ -3139,13 +3131,13 @@ export default function App() {
                 setActiveTab("storyroom");
                 scrollToTop("smooth");
               }}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 activeTab === "storyroom"
-                  ? "bg-amber-950 text-white shadow-xs"
-                  : "text-amber-900/80 hover:text-amber-950 hover:bg-amber-100/50"
+                  ? "bg-white text-stone-900 shadow-2xs"
+                  : "text-stone-600 hover:text-stone-900"
               }`}
             >
-              <BookOpen className={`w-3.5 h-3.5 ${activeTab === "storyroom" ? "text-blue-300" : "text-blue-600"}`} />
+              <BookOpen className={`w-3.5 h-3.5 ${activeTab === "storyroom" ? "text-sky-600" : "text-stone-500"}`} />
               <span className="truncate">Story</span>
             </button>
 
@@ -3157,13 +3149,13 @@ export default function App() {
                 setProfileViewMode("preview");
                 scrollToTop("smooth");
               }}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 activeTab === "my_profile"
-                  ? "bg-amber-950 text-white shadow-xs"
-                  : "text-amber-900/80 hover:text-amber-950 hover:bg-amber-100/50"
+                  ? "bg-white text-stone-900 shadow-2xs"
+                  : "text-stone-600 hover:text-stone-900"
               }`}
             >
-              <User className={`w-3.5 h-3.5 ${activeTab === "my_profile" ? "text-purple-300" : "text-purple-600"}`} />
+              <User className={`w-3.5 h-3.5 ${activeTab === "my_profile" ? "text-stone-900" : "text-stone-500"}`} />
               <span className="truncate">Profile</span>
             </button>
           </nav>
@@ -3171,33 +3163,33 @@ export default function App() {
       </header>
 
       {isSandboxMode && (
-        <div id="sandbox-banner" className="shrink-0 bg-amber-50 border-b border-amber-100 py-3 px-3.5 sm:px-6">
-          <div className="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-800">
+        <div id="sandbox-banner" className="shrink-0 bg-stone-100 border-b border-stone-200 py-2.5 px-3.5 sm:px-6">
+          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-700">
             <div className="flex items-center gap-2">
-              <Shield className="w-4 h-4 text-amber-700 shrink-0 fill-amber-100" />
+              <Shield className="w-4 h-4 text-stone-600 shrink-0" />
               <span>
-                <strong>Sandbox Mode Connected:</strong> The Email/Password provider is not enabled in your Firebase console. To ensure a seamless evaluation, you have been gracefully signed in via our secure <strong>local sandbox guest session</strong>.
+                <strong>Sandbox Mode:</strong> Signed in via local sandbox guest session.
               </span>
             </div>
             <a 
               href="https://console.firebase.google.com/" 
               target="_blank" 
               rel="noreferrer" 
-              className="font-semibold text-amber-950 underline hover:text-amber-900 shrink-0 self-start sm:self-center"
+              className="font-semibold text-stone-900 underline hover:text-stone-700 shrink-0 self-start sm:self-center"
             >
-              Learn how to enable Email/Password auth →
+              Configure Email/Password auth →
             </a>
           </div>
         </div>
       )}
 
       {!isEmailVerified && !isSandboxMode && fbUser && (
-        <div id="email-verification-banner" className="shrink-0 bg-amber-50 border-b border-amber-200 py-2.5 px-3.5 sm:px-6">
-          <div className="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-900">
+        <div id="email-verification-banner" className="shrink-0 bg-amber-50/90 border-b border-amber-200/80 py-2.5 px-3.5 sm:px-6">
+          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-950">
             <div className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-amber-700 shrink-0" />
               <span>
-                <strong>Email verification pending for {fbUser.email}:</strong> Please verify your email to ensure full access.
+                <strong>Email verification pending for {fbUser.email}:</strong> Verify your address for full access.
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -3205,7 +3197,7 @@ export default function App() {
                 type="button"
                 onClick={() => handleCheckVerification(true)}
                 disabled={isCheckingVerification}
-                className="px-2.5 py-1 bg-amber-950 text-white rounded-lg text-[11px] font-bold hover:bg-amber-900 transition-all cursor-pointer flex items-center gap-1"
+                className="px-2.5 py-1 bg-stone-900 text-white rounded-lg text-[11px] font-semibold hover:bg-stone-800 transition-colors cursor-pointer flex items-center gap-1"
               >
                 {isCheckingVerification ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3 h-3 text-emerald-400" />}
                 <span>Check Status</span>
@@ -3214,7 +3206,7 @@ export default function App() {
                 type="button"
                 onClick={handleResendVerification}
                 disabled={isResendingEmail || resendCooldown > 0}
-                className="px-2.5 py-1 bg-white text-amber-900 border border-amber-300 rounded-lg text-[11px] font-semibold hover:bg-amber-100 transition-all cursor-pointer"
+                className="px-2.5 py-1 bg-white text-stone-800 border border-stone-200 rounded-lg text-[11px] font-semibold hover:bg-stone-50 transition-colors cursor-pointer"
               >
                 {resendCooldown > 0 ? `Resend (${resendCooldown}s)` : "Resend Email"}
               </button>
@@ -3223,14 +3215,13 @@ export default function App() {
         </div>
       )}
 
-      {/* Scrollable Page Body - Moving scroll bar only moves page content below the fixed header */}
+      {/* Scrollable Page Body */}
       <div
         id="main-scroll-container"
         ref={mainScrollRef}
         className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain flex flex-col scroll-momentum"
       >
-        {/* Primary Container Layout - Balanced max-w-4xl across all views */}
-        <main className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-3.5 sm:py-5 pb-6 overflow-x-hidden min-w-0 flex-1">
+        <main className="w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 pb-8 overflow-x-hidden min-w-0 flex-1">
         {activeTab === "my_profile" ? (
           profileViewMode === "preview" ? (
             /* PREVIEW MODE (DEFAULT) */
@@ -3251,21 +3242,18 @@ export default function App() {
             /* EDIT PROFILE SECTION */
             <div id="profile-pane" className="space-y-6 animate-fade-in w-full max-w-full min-w-0 text-left">
               {/* Top Return-to-Preview Bar */}
-              <div className="bg-white/95 border border-amber-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-white border border-stone-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="p-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-200">
-                      <PenSquare className="w-4 h-4 text-amber-800" />
+                  <div className="flex items-center gap-2.5">
+                    <span className="p-1.5 rounded-xl bg-stone-100 text-stone-700 border border-stone-200">
+                      <PenSquare className="w-4 h-4" />
                     </span>
-                    <h2 className="font-serif font-bold text-lg sm:text-xl text-amber-950">
+                    <h2 className="font-serif font-semibold text-lg sm:text-xl text-stone-900">
                       Editing Profile & Story
                     </h2>
-                    <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold border border-amber-300">
-                      Edit Mode Active
-                    </span>
                   </div>
-                  <p className="text-xs text-amber-700 font-medium">
-                    Update your details, refine your bio with AI warmth, or manage database sync.
+                  <p className="text-xs text-stone-600">
+                    Update your personal bio-data, interests, and narrative story.
                   </p>
                 </div>
 
@@ -3276,9 +3264,9 @@ export default function App() {
                       setProfileViewMode("preview");
                       scrollToTop("smooth");
                     }}
-                    className="px-3.5 py-2 rounded-xl border border-amber-300 bg-white hover:bg-amber-50 text-amber-900 font-bold text-xs shadow-2xs transition-all cursor-pointer flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-800 font-semibold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
                   >
-                    <Eye className="w-3.5 h-3.5 text-amber-700" />
+                    <Eye className="w-3.5 h-3.5 text-stone-600" />
                     <span>Return to Preview</span>
                   </button>
 
@@ -3306,7 +3294,7 @@ export default function App() {
                         setTimeout(() => setProfileSaveError(null), 8000);
                       }
                     }}
-                    className="px-4 py-2 bg-amber-950 hover:bg-amber-900 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 bg-stone-900 hover:bg-stone-800 text-white font-semibold text-xs rounded-xl shadow-2xs transition-colors cursor-pointer flex items-center gap-1.5"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Save & View Profile</span>
@@ -3315,48 +3303,48 @@ export default function App() {
               </div>
 
               <div className="space-y-6 w-full max-w-full min-w-0">
-                <div className="bg-white border border-amber-100 rounded-3xl p-4 sm:p-7 md:p-8 shadow-sm min-w-0 overflow-hidden">
-                <div className="flex items-center gap-3 border-b border-amber-50 pb-4 mb-6">
-                  <span className="p-2 rounded-xl bg-rose-50 text-rose-600">
+                <div className="bg-white border border-stone-200/90 rounded-2xl p-4 sm:p-7 md:p-8 shadow-2xs min-w-0 overflow-hidden">
+                <div className="flex items-center gap-3 border-b border-stone-100 pb-4 mb-6">
+                  <span className="p-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-100">
                     <PenSquare className="w-5 h-5" />
                   </span>
                   <div>
-                    <h2 className="text-xl font-serif font-bold text-amber-900">Your Story, Refined</h2>
-                    <p className="text-sm text-amber-700/90">Share details about your lifestyle, retirement, and goals.</p>
+                    <h2 className="text-xl font-serif font-semibold text-stone-900">Your Story, Refined</h2>
+                    <p className="text-xs sm:text-sm text-stone-600">Share details about your lifestyle, chapter goals, and daily rhythms.</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-2">Display Name</label>
+                    <label className="block text-xs font-semibold text-stone-700 mb-2">Display Name</label>
                     <input
                       type="text"
                       value={userProfile.name}
                       onChange={(e) => setUserProfile({ ...userProfile, name: e.target.value })}
-                      className="w-full max-w-[260px] bg-amber-50/40 border border-amber-100 rounded-xl px-3.5 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full max-w-[260px] bg-stone-50/70 border border-stone-200 rounded-xl px-3.5 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-2">Age</label>
+                    <label className="block text-xs font-semibold text-stone-700 mb-2">Age</label>
                     <input
                       type="number"
                       value={userProfile.age}
                       onChange={(e) => setUserProfile({ ...userProfile, age: Number(e.target.value) })}
-                      className="w-28 bg-amber-50/40 border border-amber-100 rounded-xl px-3.5 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-28 bg-stone-50/70 border border-stone-200 rounded-xl px-3.5 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm tabular-nums"
                     />
                   </div>
 
                   <div className="space-y-2 min-w-0 max-w-[380px]">
                     <div className="flex justify-between items-center gap-2">
-                      <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest">
+                      <label className="block text-xs font-semibold text-stone-700">
                         Current Location & GPS
                       </label>
                       <button
                         type="button"
                         onClick={handleDetectGPS}
                         disabled={isLocating}
-                        className="text-[11px] font-bold text-emerald-800 hover:text-emerald-950 flex items-center gap-1 cursor-pointer bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-1 rounded-lg transition-all"
+                        className="text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 flex items-center gap-1 cursor-pointer bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg transition-colors"
                       >
                         {isLocating ? (
                           <>
@@ -3365,8 +3353,8 @@ export default function App() {
                           </>
                         ) : (
                           <>
-                            <Radio className="w-3 h-3 text-emerald-700 animate-pulse" />
-                            <span>Acquire Device GPS 📡</span>
+                            <Radio className="w-3 h-3 text-emerald-700" />
+                            <span>Acquire Device GPS</span>
                           </>
                         )}
                       </button>
@@ -3395,22 +3383,22 @@ export default function App() {
                         }
                       }}
                       placeholder="e.g. Singapore, Kuala Lumpur, Tokyo"
-                      className="w-full max-w-[320px] bg-amber-50/40 border border-amber-100 rounded-xl px-3.5 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full max-w-[320px] bg-stone-50/70 border border-stone-200 rounded-xl px-3.5 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm"
                     />
-                    <div className="pt-2 border-t border-amber-100/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-amber-800">
-                      <div className="flex items-center gap-1.5 font-medium truncate min-w-0">
+                    <div className="pt-2 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-stone-600">
+                      <div className="flex items-center gap-1.5 font-medium truncate min-w-0 tabular-nums">
                         <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                         <span className="truncate">
                           {userLocation ? `GPS: ${userLocation.latitude.toFixed(2)}°, ${userLocation.longitude.toFixed(2)}°` : "No GPS locked"}
                         </span>
                         {userLocation && (
-                          <span className="shrink-0 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200/60">
+                          <span className="shrink-0 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[10px] font-semibold border border-emerald-200/70">
                             {locationPresetData.regionShortBadge}
                           </span>
                         )}
                       </div>
 
-                      {/* Dropdown list - constrained width on mobile not too wide */}
+                      {/* Dropdown list - constrained width */}
                       <div className="w-full sm:w-auto min-w-0 max-w-full sm:max-w-[210px]">
                         <div className="relative w-full min-w-0 max-w-full">
                           <select
@@ -3420,12 +3408,12 @@ export default function App() {
                             onChange={(e) => {
                               if (e.target.value) handleSelectPresetCity(e.target.value);
                             }}
-                            className="w-full sm:w-48 bg-amber-50 border border-amber-200 rounded-lg pl-2.5 pr-7 py-1 text-[11px] font-medium text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 truncate cursor-pointer shadow-2xs appearance-none block"
+                            className="w-full sm:w-48 bg-white border border-stone-200 rounded-lg pl-2.5 pr-7 py-1 text-[11px] font-medium text-stone-800 focus:outline-none focus:border-stone-400 truncate cursor-pointer appearance-none block"
                           >
                             <option value="" disabled>
-                              📍 Presets ({locationPresetData.regionShortBadge})...
+                              Presets ({locationPresetData.regionShortBadge})...
                             </option>
-                            <optgroup label={`📍 ${locationPresetData.regionLabel}`}>
+                            <optgroup label={locationPresetData.regionLabel}>
                               {locationPresetData.regionalPresets.map((preset) => (
                                 <option key={preset.name} value={preset.name}>
                                   {preset.flag ? `${preset.flag} ` : ""}{preset.label}
@@ -3433,7 +3421,7 @@ export default function App() {
                               ))}
                             </optgroup>
                             {locationPresetData.otherPresets.length > 0 && (
-                              <optgroup label="🌐 Other World Regions">
+                              <optgroup label="Other World Regions">
                                 {locationPresetData.otherPresets.map((preset) => (
                                   <option key={preset.name} value={preset.name}>
                                     {preset.flag ? `${preset.flag} ` : ""}{preset.label}
@@ -3442,54 +3430,54 @@ export default function App() {
                               </optgroup>
                             )}
                           </select>
-                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-amber-700">
+                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-stone-500">
                             <ChevronDown className="w-3.5 h-3.5" />
                           </div>
                         </div>
                       </div>
                     </div>
                     {locationStatus && (
-                      <p className="text-[10px] text-emerald-700 font-medium italic">
+                      <p className="text-[11px] text-emerald-700 font-medium">
                         {locationStatus}
                       </p>
                     )}
                   </div>
 
                   <div className="min-w-0">
-                    <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-2">Relationship Focus</label>
+                    <label className="block text-xs font-semibold text-stone-700 mb-2">Relationship Focus</label>
                     <input
                       type="text"
-                      className="w-full max-w-[340px] bg-amber-50/40 border border-amber-100 rounded-xl px-3.5 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm font-medium"
+                      className="w-full max-w-[340px] bg-stone-50/70 border border-stone-200 rounded-xl px-3.5 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm"
                       value={userProfile.relationshipGoal}
                       onChange={(e) => setUserProfile({ ...userProfile, relationshipGoal: e.target.value })}
-                      placeholder="e.g. Companionship, Shared Travels Close Friends"
+                      placeholder="e.g. Companionship, Shared Travels"
                     />
                   </div>
                 </div>
 
                 {/* Essential Bio-Data & Personal Background */}
-                <div className="mt-6 border-t border-amber-50 pt-6 text-left">
-                  <div className="flex items-center gap-2 mb-4">
-                    <span className="p-1.5 rounded-xl bg-amber-100 text-amber-800">
+                <div className="mt-6 border-t border-stone-100 pt-6 text-left">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <span className="p-1.5 rounded-xl bg-stone-100 text-stone-700 border border-stone-200/70">
                       <User className="w-4 h-4" />
                     </span>
                     <div>
-                      <h3 className="font-serif font-bold text-base text-amber-950">Essential Bio-Data</h3>
-                      <p className="text-xs text-amber-700">Physical traits, education, and vocation to help compatible partners discover you.</p>
+                      <h3 className="font-serif font-semibold text-base text-stone-900">Essential Bio-Data</h3>
+                      <p className="text-xs text-stone-500">Physical traits, education, and vocation to help compatible partners discover you.</p>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-start gap-x-7 gap-y-4">
                     {/* Height */}
                     <div className="w-44 max-w-full">
-                      <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5 flex items-center gap-1">
-                        <Ruler className="w-3.5 h-3.5 text-amber-700" />
+                      <label className="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center gap-1">
+                        <Ruler className="w-3.5 h-3.5 text-stone-500" />
                         <span>Height</span>
                       </label>
                       <select
                         value={userProfile.height || 70}
                         onChange={(e) => setUserProfile({ ...userProfile, height: Number(e.target.value) })}
-                        className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium cursor-pointer"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white text-xs font-medium cursor-pointer tabular-nums"
                       >
                         {Array.from({ length: 27 }, (_, i) => 56 + i).map((inch) => (
                           <option key={inch} value={inch}>
@@ -3501,8 +3489,8 @@ export default function App() {
 
                     {/* Weight */}
                     <div className="w-48 max-w-full">
-                      <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5 flex items-center gap-1">
-                        <Scale className="w-3.5 h-3.5 text-amber-700" />
+                      <label className="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center gap-1">
+                        <Scale className="w-3.5 h-3.5 text-stone-500" />
                         <span>Weight</span>
                       </label>
                       <div className="relative flex items-center">
@@ -3512,9 +3500,9 @@ export default function App() {
                           max="350"
                           value={userProfile.weight || 165}
                           onChange={(e) => setUserProfile({ ...userProfile, weight: Number(e.target.value) })}
-                          className="w-full bg-amber-50/40 border border-amber-100 rounded-xl pl-3 pr-20 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium"
+                          className="w-full bg-stone-50/70 border border-stone-200 rounded-xl pl-3 pr-20 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white text-xs font-medium tabular-nums"
                         />
-                        <span className="absolute right-3 text-[11px] font-semibold text-amber-700 pointer-events-none">
+                        <span className="absolute right-3 text-[11px] font-medium text-stone-500 pointer-events-none tabular-nums">
                           lbs ({userProfile.weight ? Math.round(userProfile.weight * 0.453592) : 75} kg)
                         </span>
                       </div>
@@ -3522,11 +3510,11 @@ export default function App() {
 
                     {/* Gender */}
                     <div className="w-52 max-w-full">
-                      <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5">Gender</label>
+                      <label className="block text-xs font-semibold text-stone-700 mb-1.5">Gender</label>
                       <select
                         value={userProfile.gender || "Male"}
                         onChange={(e) => setUserProfile({ ...userProfile, gender: e.target.value })}
-                        className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium cursor-pointer"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white text-xs font-medium cursor-pointer"
                       >
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
@@ -3536,14 +3524,14 @@ export default function App() {
 
                     {/* Education Level */}
                     <div className="w-64 max-w-full">
-                      <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest mb-1.5 flex items-center gap-1">
-                        <GraduationCap className="w-3.5 h-3.5 text-amber-700" />
+                      <label className="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center gap-1">
+                        <GraduationCap className="w-3.5 h-3.5 text-stone-500" />
                         <span>Education Level</span>
                       </label>
                       <select
                         value={userProfile.educationLevel || "Master's Degree"}
                         onChange={(e) => setUserProfile({ ...userProfile, educationLevel: e.target.value })}
-                        className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2.5 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium cursor-pointer"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white text-xs font-medium cursor-pointer"
                       >
                         <option value="Doctorate / PhD">Doctorate / PhD</option>
                         <option value="Master's Degree">Master's Degree</option>
@@ -3557,8 +3545,8 @@ export default function App() {
 
                     {/* Occupation / Vocation & Life Experience */}
                     <div className="w-full sm:w-[340px] max-w-full space-y-1.5">
-                      <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest flex items-center gap-1">
-                        <Briefcase className="w-3.5 h-3.5 text-amber-700" />
+                      <label className="block text-xs font-semibold text-stone-700 flex items-center gap-1">
+                        <Briefcase className="w-3.5 h-3.5 text-stone-500" />
                         <span>Vocation & Life Experience</span>
                       </label>
                       <VocationCombobox
@@ -3571,15 +3559,15 @@ export default function App() {
                   </div>
 
                   {/* Lifestyle Habits (Drinking, Smoking, Exercise) */}
-                  <div className="flex flex-wrap items-start gap-x-7 gap-y-4 mt-5 pt-4 border-t border-amber-50">
+                  <div className="flex flex-wrap items-start gap-x-7 gap-y-4 mt-5 pt-4 border-t border-stone-100">
                     <div className="w-56 max-w-full">
-                      <label className="block text-[11px] font-bold text-amber-850 uppercase tracking-wider mb-1.5">
-                        🍷 Drinking
+                      <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                        Drinking
                       </label>
                       <select
                         value={userProfile.drinking || "Socially"}
                         onChange={(e) => setUserProfile({ ...userProfile, drinking: e.target.value })}
-                        className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 text-xs font-medium cursor-pointer"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white text-xs font-medium cursor-pointer"
                       >
                         <option value="Socially">Socially / Wine with Dinner</option>
                         <option value="Rarely">Rarely</option>
@@ -3588,13 +3576,13 @@ export default function App() {
                     </div>
 
                     <div className="w-44 max-w-full">
-                      <label className="block text-[11px] font-bold text-amber-850 uppercase tracking-wider mb-1.5">
-                        🚭 Smoking
+                      <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                        Smoking
                       </label>
                       <select
                         value={userProfile.smoking || "Non-smoker"}
                         onChange={(e) => setUserProfile({ ...userProfile, smoking: e.target.value })}
-                        className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 text-xs font-medium cursor-pointer"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white text-xs font-medium cursor-pointer"
                       >
                         <option value="Non-smoker">Non-Smoker</option>
                         <option value="Occasional Cigar">Occasional</option>
@@ -3603,13 +3591,13 @@ export default function App() {
                     </div>
 
                     <div className="w-56 max-w-full">
-                      <label className="block text-[11px] font-bold text-amber-850 uppercase tracking-wider mb-1.5">
-                        🌿 Exercise & Activity
+                      <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                        Exercise & Activity
                       </label>
                       <select
                         value={userProfile.exercise || "Daily morning walks"}
                         onChange={(e) => setUserProfile({ ...userProfile, exercise: e.target.value })}
-                        className="w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2 text-amber-900 focus:outline-none focus:ring-1 focus:ring-amber-300 text-xs font-medium cursor-pointer"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white text-xs font-medium cursor-pointer"
                       >
                         <option value="Daily morning walks">Daily Morning Walks</option>
                         <option value="Active / Hikes & Swims">Active / Hikes & Swims</option>
@@ -3621,38 +3609,38 @@ export default function App() {
                 </div>
 
                 {/* Profile Bio Draft / Polishing tool */}
-                <div className="mt-6 border-t border-amber-50 pt-6">
+                <div className="mt-6 border-t border-stone-100 pt-6">
                   <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-2">
-                    <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest">About Me Bio (Write a raw draft)</label>
+                    <label className="block text-xs font-semibold text-stone-700">About Me Bio</label>
                     <button
                       onClick={handlePolishBio}
                       disabled={isPolishingBio || !userProfile.bio}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-100/90 text-amber-900 text-xs font-semibold border border-amber-200 transition-all cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200/70 text-stone-800 text-xs font-semibold border border-stone-200 transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {isPolishingBio ? (
                         <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-700" />
-                          <span>Gemini is Refine-writing...</span>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin text-stone-600" />
+                          <span>Refining draft...</span>
                         </>
                       ) : (
                         <>
-                          <Sparkles className="w-3.5 h-3.5 text-amber-900 fill-amber-300" />
-                          <span>Refine with AI Dignity & Warmth</span>
+                          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                          <span>Refine with AI Warmth</span>
                         </>
                       )}
                     </button>
                   </div>
 
-                  <p className="text-xs text-amber-700/80 mb-3">
-                    Write down notes about your daily joy, hobbies, or preferred life speed. Press \"Refine with AI Warmth\" above to formulate it into a heartwarming paragraph.
+                  <p className="text-xs text-stone-500 mb-3">
+                    Write down notes about your daily joy, hobbies, or preferred life pace. Use "Refine with AI Warmth" above to polish it.
                   </p>
 
                   <textarea
                     rows={5}
                     value={userProfile.bio}
                     onChange={(e) => setUserProfile({ ...userProfile, bio: e.target.value })}
-                    className="w-full bg-amber-50/40 border border-amber-100 rounded-2xl p-4 text-amber-950 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white transition-all text-sm leading-relaxed"
-                    placeholder="Tell other companions about how you spend slow days, what warms your chest and your hopes..."
+                    className="w-full bg-stone-50/70 border border-stone-200 rounded-xl p-4 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white transition-all text-sm leading-relaxed"
+                    placeholder="Tell other companions about how you spend slow days, what inspires you, and what you seek..."
                   />
 
                   {(() => {
@@ -3662,7 +3650,7 @@ export default function App() {
                         <div className="mt-3 flex items-start gap-2 text-xs bg-rose-50 border border-rose-200 p-3 rounded-xl text-rose-800 animate-fade-in">
                           <ShieldAlert className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
                           <div>
-                            <p className="font-bold">⚠️ Contact Information Restricted ({bioLeak.label})</p>
+                            <p className="font-semibold">Contact Information Restricted ({bioLeak.label})</p>
                             <p className="text-[11px] text-rose-700 leading-tight mt-0.5">{bioLeak.reason}</p>
                           </div>
                         </div>
@@ -3672,7 +3660,7 @@ export default function App() {
                   })()}
 
                   {bioPolishError && (
-                    <div className="mt-3 flex items-center gap-2 text-xs bg-red-50 border border-red-100 p-3 rounded-xl text-red-800">
+                    <div className="mt-3 flex items-center gap-2 text-xs bg-red-50 border border-red-200 p-3 rounded-xl text-red-800">
                       <BadgeAlert className="w-4 h-4 shrink-0 text-red-600" />
                       <span>{bioPolishError}</span>
                     </div>
@@ -3680,14 +3668,14 @@ export default function App() {
                 </div>
 
                 {/* Choose Hobbies/Interests tags */}
-                <div className="mt-6 border-t border-amber-50 pt-6">
+                <div className="mt-6 border-t border-stone-100 pt-6">
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <label className="block text-xs font-bold text-amber-900 uppercase tracking-widest">
+                    <label className="block text-xs font-semibold text-stone-700 tabular-nums">
                       Hobbies & Simple Pleasures ({userProfile.interests.length} Selected)
                     </label>
                     {hobbySaveNotice && (
-                      <span className="text-[11px] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 animate-fade-in">
-                        ✓ {hobbySaveNotice}
+                      <span className="text-[11px] text-emerald-800 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200 animate-fade-in">
+                        {hobbySaveNotice}
                       </span>
                     )}
                   </div>
@@ -3705,13 +3693,13 @@ export default function App() {
                         }
                       }}
                       placeholder="Add custom hobby (e.g. Photography, Tea Tasting, Cycling)..."
-                      className="w-full sm:w-80 max-w-full bg-amber-50/40 border border-amber-100 rounded-xl px-3 py-2 text-amber-950 focus:outline-none focus:ring-1 focus:ring-amber-300 focus:bg-white text-xs font-medium"
+                      className="w-full sm:w-80 max-w-full bg-stone-50/70 border border-stone-200 rounded-xl px-3 py-2 text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white text-xs"
                     />
                     <button
                       type="button"
                       onClick={() => handleAddCustomHobby(customHobbyInput)}
                       disabled={!customHobbyInput.trim()}
-                      className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-bold rounded-xl text-xs transition-all cursor-pointer shadow-xs shrink-0"
+                      className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-semibold rounded-xl text-xs transition-colors cursor-pointer shrink-0"
                     >
                       + Add Hobby
                     </button>
@@ -3719,10 +3707,10 @@ export default function App() {
 
                   {/* Unified Preset & Custom Hobbies Picker */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">
-                      Select or Tap to Toggle ({userProfile.interests.length} Selected):
+                    <span className="text-[11px] font-medium text-stone-500 block tabular-nums">
+                      Tap to toggle ({userProfile.interests.length} selected):
                     </span>
-                    <div className="flex flex-wrap gap-1.5 max-h-[180px] overflow-y-auto p-2 bg-amber-50/20 border border-amber-100/50 rounded-2xl">
+                    <div className="flex flex-wrap gap-1.5 max-h-[180px] overflow-y-auto p-2.5 bg-stone-50/70 border border-stone-200/80 rounded-xl">
                       {userProfile.interests
                         .filter((hobby) => !INTERESTS_PRESETS.includes(hobby))
                         .map((customHobby) => (
@@ -3731,9 +3719,9 @@ export default function App() {
                             type="button"
                             onClick={() => handleRemoveInterest(customHobby)}
                             title={`Remove ${customHobby}`}
-                            className="text-xs px-2.5 py-1 rounded-xl border bg-amber-950 border-amber-950 text-white shadow-xs font-medium transition-all cursor-pointer hover:bg-amber-900"
+                            className="text-xs px-2.5 py-1 rounded-lg border bg-stone-900 border-stone-900 text-white font-medium transition-colors cursor-pointer hover:bg-stone-800"
                           >
-                            ✓ {customHobby} ✕
+                            {customHobby} ✕
                           </button>
                         ))}
                       {INTERESTS_PRESETS.map((interest) => {
@@ -3743,10 +3731,10 @@ export default function App() {
                             key={interest}
                             type="button"
                             onClick={() => handleToggleInterest(interest)}
-                            className={`text-xs px-2.5 py-1 rounded-xl border transition-all cursor-pointer ${
+                            className={`text-xs px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                               isSelected
-                                ? "bg-amber-950 border-amber-950 text-white shadow-xs font-medium"
-                                : "bg-white border-amber-150 text-amber-850 hover:bg-amber-50"
+                                ? "bg-stone-900 border-stone-900 text-white font-medium"
+                                : "bg-white border-stone-200 text-stone-700 hover:bg-stone-100"
                             }`}
                           >
                             {isSelected ? `✓ ${interest}` : `+ ${interest}`}
@@ -3758,23 +3746,23 @@ export default function App() {
                 </div>
 
                 {/* Personal Voice Greeting Studio */}
-                <div className="mt-8 border-t border-amber-100 pt-6">
+                <div className="mt-8 border-t border-stone-100 pt-6">
                   <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                    <h3 className="text-xs font-bold text-amber-900 uppercase tracking-widest flex items-center gap-1.5">
-                      <Volume2 className="w-4 h-4 text-amber-700" />
-                      <span>My Voice Greeting • Voice of the Chapter</span>
+                    <h3 className="text-xs font-semibold text-stone-700 flex items-center gap-1.5">
+                      <Volume2 className="w-4 h-4 text-stone-600" />
+                      <span>My Voice Greeting</span>
                     </h3>
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">
+                    <span className="text-[11px] px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold tabular-nums">
                       Audio Active (0:15)
                     </span>
                   </div>
-                  <div className="p-4 sm:p-5 rounded-2xl border border-amber-200/80 bg-amber-50/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="p-4 sm:p-5 rounded-xl border border-stone-200/80 bg-stone-50/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="space-y-1">
-                      <p className="text-xs text-amber-950 font-serif italic">
+                      <p className="text-xs sm:text-sm text-stone-800 font-serif italic">
                         "{userProfile.voiceGreeting?.transcript || `Hello, I'm ${userProfile.name}. I believe the best chapters of life are ahead of us, filled with quiet walks, deep conversation, and genuine warmth.`}"
                       </p>
-                      <p className="text-[10px] text-amber-750 font-medium">
-                        Other companions will hear this authentic audio note when viewing your profile card in the card deck.
+                      <p className="text-[11px] text-stone-500">
+                        Companions hear this greeting when viewing your profile card.
                       </p>
                     </div>
                     <button
@@ -3783,7 +3771,7 @@ export default function App() {
                         const transcript = userProfile.voiceGreeting?.transcript || `Hello, I'm ${userProfile.name}. I believe the best chapters of life are ahead of us, filled with quiet walks, deep conversation, and genuine warmth.`;
                         audioVoiceService.playGreeting("my-profile", transcript, 15, userProfile.gender || "Neutral");
                       }}
-                      className="px-3.5 py-2 rounded-xl bg-amber-950 hover:bg-amber-900 text-white font-bold text-xs shadow-xs transition-all cursor-pointer shrink-0 flex items-center gap-1.5"
+                      className="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-xs transition-colors cursor-pointer shrink-0 flex items-center gap-1.5"
                     >
                       <Volume2 className="w-3.5 h-3.5 text-amber-300" />
                       <span>Preview My Audio Note</span>
@@ -3792,40 +3780,40 @@ export default function App() {
                 </div>
 
                 {/* Membership Tier & Concierge Settings */}
-                <div className="mt-8 border-t border-amber-100 pt-6">
-                  <h3 className="text-xs font-bold text-amber-900 uppercase tracking-widest mb-3 flex items-center gap-1.5">
-                    <Crown className="w-4 h-4 text-amber-600 fill-amber-300" />
+                <div className="mt-8 border-t border-stone-100 pt-6">
+                  <h3 className="text-xs font-semibold text-stone-700 mb-3 flex items-center gap-1.5">
+                    <Crown className="w-4 h-4 text-amber-600" />
                     <span>Salon Membership & Concierge Tier</span>
                   </h3>
-                  <div className="p-5 rounded-2xl border-2 border-amber-200/80 bg-[#FDFCFB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+                  <div className="p-4 sm:p-5 rounded-xl border border-stone-200/90 bg-stone-50/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2">
-                        <span className={`text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider border ${
+                        <span className={`text-[11px] px-2.5 py-0.5 rounded-md font-semibold border ${
                           membershipTier === "patron"
-                            ? "bg-amber-950 text-amber-200 border-amber-800"
+                            ? "bg-stone-900 text-amber-200 border-stone-800"
                             : membershipTier === "club"
-                            ? "bg-emerald-950 text-emerald-200 border-emerald-800"
-                            : "bg-amber-100 text-amber-800 border-amber-200"
+                            ? "bg-emerald-800 text-white border-emerald-700"
+                            : "bg-white text-stone-700 border-stone-200"
                         }`}>
                           {membershipTier === "patron"
-                            ? "👑 Concierge Patron Active ($49.99/mo)"
+                            ? "Concierge Patron ($49.99/mo)"
                             : membershipTier === "club"
-                            ? "✨ Club Member Active ($19.99/mo)"
+                            ? "Club Member ($19.99/mo)"
                             : "Guest of the Salon (Free Plan)"}
                         </span>
                       </div>
-                      <p className="text-xs text-amber-800 leading-relaxed font-medium">
+                      <p className="text-xs text-stone-600 leading-relaxed">
                         {membershipTier === "patron"
-                          ? "You have full VIP Concierge access: handpicked Friday introductions, date rendezvous planning, and unblurred Admirers Vault."
+                          ? "Full VIP Concierge access: curated weekend introductions, date planning, and unblurred Admirers Vault."
                           : membershipTier === "club"
-                          ? "You have full Salon Club access: unlimited Admirers Vault unblurring, unlimited voice notes, and contact exchange."
-                          : "Explore card deck, preview 1 admirer in Salon Vault, and sample companion voice greetings."}
+                          ? "Full Salon Club access: unlimited Admirers Vault unblurring, voice notes, and contact exchange."
+                          : "Explore the companion deck, preview an admirer in the Salon Vault, and sample voice greetings."}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowSubscriptionModal(true)}
-                      className="px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs transition-all cursor-pointer shrink-0 bg-amber-950 hover:bg-amber-900 text-white flex items-center gap-1.5"
+                      className="px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer shrink-0 bg-stone-900 hover:bg-stone-800 text-white flex items-center gap-1.5"
                     >
                       <Crown className="w-3.5 h-3.5 text-amber-300" />
                       <span>Manage / Switch Tiers</span>
@@ -3834,16 +3822,16 @@ export default function App() {
                 </div>
 
                 {/* Save Changes button with feedback */}
-                <div className="mt-8 pt-6 border-t border-amber-100 flex flex-col gap-3">
+                <div className="mt-8 pt-6 border-t border-stone-100 flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-4 flex-wrap">
-                    <p className="text-xs text-amber-600 font-medium">
-                      Changes are kept locally and synced with Cloud SQL when connected.
+                    <p className="text-xs text-stone-500">
+                      Changes are saved locally and synced with Cloud DB when connected.
                     </p>
                     <div className="flex items-center gap-2.5 flex-wrap">
                       {profileSaveSuccess && (
-                        <span className="text-xs text-emerald-700 font-bold animate-pulse flex items-center gap-1 mr-1">
+                        <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1 mr-1">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                          <span>Saved to Database!</span>
+                          <span>Saved!</span>
                         </span>
                       )}
                       <button
@@ -3870,26 +3858,26 @@ export default function App() {
                             setTimeout(() => setProfileSaveError(null), 8000);
                           }
                         }}
-                        className="px-5 py-2.5 bg-amber-950 hover:bg-amber-900 text-white font-bold rounded-xl transition-all shadow-sm text-xs cursor-pointer flex items-center justify-center gap-1.5"
+                        className="px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-xl transition-colors shadow-2xs text-xs cursor-pointer flex items-center justify-center gap-1.5"
                       >
-                        <Save className="w-4 h-4 text-amber-200" />
+                        <Save className="w-4 h-4 text-emerald-400" />
                         <span>Save & View Profile</span>
                       </button>
                     </div>
                   </div>
 
                   {profileSaveError && (
-                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-start gap-2">
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-start gap-2">
                       <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <div>
-                        <span className="font-bold">Notice: </span>
+                        <span className="font-semibold">Notice: </span>
                         <span>{profileSaveError}</span>
-                        <p className="text-[11px] text-amber-700 mt-0.5">
+                        <p className="text-[11px] text-amber-800 mt-0.5">
                           Open{" "}
                           <button
                             type="button"
                             onClick={() => setShowAppSettingsModal(true)}
-                            className="font-bold underline hover:text-amber-950 cursor-pointer"
+                            className="font-semibold underline hover:text-stone-950 cursor-pointer"
                           >
                             App Settings
                           </button>{" "}
@@ -4032,16 +4020,16 @@ export default function App() {
       </main>
 
         {/* FOOTER */}
-        <footer id="main-footer" className="bg-[#FAF5EE]/80 border-t border-amber-200/60 py-3.5 mt-4 sm:mt-6 text-center shrink-0">
-          <div className="max-w-4xl mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-amber-700">
+        <footer id="main-footer" className="bg-white/70 border-t border-stone-200/80 py-3.5 mt-6 text-center shrink-0">
+          <div className="max-w-5xl mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-stone-500">
             <div className="flex items-center gap-1.5">
               <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
-              <span className="font-serif font-bold text-amber-900 text-xs">Next Chapter Dating</span>
-              <span className="hidden sm:inline text-amber-300">•</span>
-              <span className="text-[11px] text-amber-800">Warm connections for mature hearts</span>
+              <span className="font-serif font-semibold text-stone-800 text-xs">Next Chapter Dating</span>
+              <span className="hidden sm:inline text-stone-300">·</span>
+              <span className="text-[11px] text-stone-500">Warm connections for mature hearts</span>
             </div>
-            <div className="text-[10px] text-amber-600/75">
-              <span>© {new Date().getFullYear()} Next Chapter Dating • AI Powered</span>
+            <div className="text-[11px] text-stone-400">
+              <span>© {new Date().getFullYear()} Next Chapter Dating</span>
             </div>
           </div>
         </footer>
@@ -4091,24 +4079,23 @@ export default function App() {
 
       {/* Match / Connection Celebration Modal */}
       {showMatchModal && matchedCompanion && (
-        <div className="fixed inset-0 bg-amber-950/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-          <div className="bg-[#FAF8F5] border-2 border-amber-200 rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl space-y-6 relative text-center animate-scale-up">
+        <div className="fixed inset-0 bg-stone-950/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in">
+          <div className="bg-white border border-stone-200 rounded-2xl p-6 md:p-8 max-w-md w-full shadow-xl space-y-6 relative text-center animate-scale-up">
             <div className="relative mx-auto my-2 flex justify-center">
-              <div className="absolute inset-0 bg-rose-200 rounded-full blur-xl opacity-50 animate-pulse"></div>
-              <div className={`w-24 h-24 rounded-full bg-gradient-to-tr ${matchedCompanion.avatarColor} flex items-center justify-center text-5xl shadow-xl border-4 border-white relative z-10`}>
+              <div className={`w-22 h-22 rounded-full bg-gradient-to-tr ${matchedCompanion.avatarColor} flex items-center justify-center text-5xl shadow-md border-4 border-white relative z-10`}>
                 {matchedCompanion.avatarEmoji}
               </div>
             </div>
 
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-600 fill-emerald-100" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-md text-xs font-semibold">
+                <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
                 Chapter Connection
               </span>
-              <h3 className="font-serif text-2xl font-bold text-amber-950">
-                You and {matchedCompanion.name} Aligned!
+              <h3 className="font-serif text-2xl font-semibold text-stone-900">
+                You and {matchedCompanion.name} Aligned
               </h3>
-              <p className="text-xs text-amber-850 leading-relaxed font-medium">
+              <p className="text-xs text-stone-600 leading-relaxed">
                 {matchedCompanion.name} ({matchedCompanion.age}, {matchedCompanion.occupation}) is ready to share conversations with you in the Dialogue Salon.
               </p>
             </div>
@@ -4120,14 +4107,14 @@ export default function App() {
                   setActiveTab("conversations");
                   setShowMatchModal(false);
                 }}
-                className="w-full py-3.5 bg-amber-950 text-white font-bold rounded-2xl hover:bg-amber-900 transition-all cursor-pointer shadow-md text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                className="w-full py-3 bg-stone-900 text-white font-semibold rounded-xl hover:bg-stone-800 transition-colors cursor-pointer text-xs flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4 text-rose-300" />
                 <span>Open Dialogue Salon & Chat Now</span>
               </button>
               <button
                 onClick={() => setShowMatchModal(false)}
-                className="w-full py-3 bg-white border border-amber-200 text-amber-900 font-semibold rounded-2xl hover:bg-amber-50 transition-all cursor-pointer text-xs uppercase tracking-wider"
+                className="w-full py-2.5 bg-white border border-stone-200 text-stone-700 font-semibold rounded-xl hover:bg-stone-50 transition-colors cursor-pointer text-xs"
               >
                 Keep Exploring Deck
               </button>

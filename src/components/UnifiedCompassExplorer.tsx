@@ -69,11 +69,11 @@ export const INTERESTS_PRESETS = [
 ];
 
 export const COMPASS_DIRECTIONS = [
-  { id: "all", label: "Center (All)", desc: "All Compass Directions", icon: "🧭", color: "border-amber-400 bg-amber-50/90 text-amber-950" },
-  { id: "intellectual", label: "North 🧭", desc: "Intellectual Depth (Art, Classical, Philosophy)", icon: "🏛️", color: "border-blue-400 bg-blue-50/90 text-blue-950" },
-  { id: "sports", label: "East 🧭", desc: "Sports & Outings (Trails, Cycling, Dancing)", icon: "🎾", color: "border-emerald-400 bg-emerald-50/90 text-emerald-950" },
-  { id: "cozy", label: "South 🧭", desc: "Cozy Quietude (Tea, Books, Gardening, Baking)", icon: "☕", color: "border-amber-400 bg-amber-50/90 text-amber-950" },
-  { id: "romance", label: "West 🧭", desc: "Romance & Travel (Sunsets, Dinners, Travel)", icon: "🌅", color: "border-rose-400 bg-rose-50/90 text-rose-950" },
+  { id: "all", label: "Center (All)", desc: "All Compass Directions", color: "border-stone-300 bg-stone-50 text-stone-900" },
+  { id: "intellectual", label: "North", desc: "Intellectual Depth (Art, Classical, Philosophy)", color: "border-sky-200 bg-sky-50/70 text-sky-950" },
+  { id: "sports", label: "East", desc: "Sports & Outings (Trails, Cycling, Dancing)", color: "border-emerald-200 bg-emerald-50/70 text-emerald-950" },
+  { id: "cozy", label: "South", desc: "Cozy Quietude (Tea, Books, Gardening, Baking)", color: "border-amber-200 bg-amber-50/70 text-amber-950" },
+  { id: "romance", label: "West", desc: "Romance & Travel (Sunsets, Dinners, Travel)", color: "border-rose-200 bg-rose-50/70 text-rose-950" },
 ] as const;
 
 export interface UnifiedCompassExplorerProps {
@@ -261,41 +261,39 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
 
   return (
     <div id="unified-compass-pane" className="animate-fade-in space-y-5 w-full max-w-full min-w-0">
-      {/* 1. UNIFIED HERO HEADER WITH VIEW SWITCHER */}
-      <div className="bg-white border border-amber-200/90 rounded-3xl p-4 sm:p-5 md:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      {/* 1. UNIFIED HERO HEADER */}
+      <div className="bg-white border border-stone-200/90 rounded-2xl p-4 sm:p-5 md:p-6 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
-              <Compass className="w-5 h-5" />
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+              <Compass className="w-4 h-4" />
             </div>
-            <h2 className="text-xl md:text-2xl font-serif font-bold text-amber-950">
+            <h2 className="text-xl md:text-2xl font-serif font-semibold text-stone-900">
               Companion Discovery & Compass
             </h2>
           </div>
-          <p className="text-xs text-amber-700 font-medium">
+          <p className="text-xs text-stone-600">
             Align with mature companions by location proximity, lifestyle direction, and shared values.
           </p>
         </div>
 
-        {/* Action Controls & View Switcher */}
+        {/* Action Controls */}
         <div className="flex items-center gap-2 flex-wrap justify-start sm:justify-end">
-          {/* Align with My Profile CTA */}
           <button
             type="button"
             onClick={onAlignWithMyProfile}
-            className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
+            className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-xl text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5"
             title="Auto-filter by your personal hobbies, age, and nearby location"
           >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600 fill-emerald-100" />
+            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
             <span>Align with My Profile</span>
           </button>
 
-          {/* Reset Filters */}
           {hasActiveCompassFilters && (
             <button
               type="button"
               onClick={onResetAllFilters}
-              className="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1 shadow-2xs"
+              className="px-2.5 py-1.5 bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 rounded-xl text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
               title="Reset all filters to default"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -303,45 +301,44 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
             </button>
           )}
 
-          {/* Toggle Filter Drawer */}
           <button
             type="button"
             onClick={() => setIsFiltersExpanded(!isFiltersExpanded)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 border ${
               isFiltersExpanded
-                ? "bg-amber-100 border-amber-300 text-amber-950"
-                : "bg-white border-amber-200 text-amber-900 hover:bg-amber-50"
+                ? "bg-stone-900 border-stone-900 text-white"
+                : "bg-white border-stone-200 text-stone-800 hover:bg-stone-50"
             }`}
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-amber-700" />
+            <SlidersHorizontal className={`w-3.5 h-3.5 ${isFiltersExpanded ? "text-stone-200" : "text-stone-600"}`} />
             <span>Filters & Dial</span>
             {activeFiltersCount > 0 && (
-              <span className="w-4 h-4 rounded-full bg-amber-900 text-white text-[10px] font-bold flex items-center justify-center">
+              <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-semibold tabular-nums ${
+                isFiltersExpanded ? "bg-white/20 text-white" : "bg-stone-900 text-white"
+              }`}>
                 {activeFiltersCount}
               </span>
             )}
             {isFiltersExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
 
-          {/* Companion Deck Count Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 shrink-0 shadow-2xs">
-            <span>🎴</span>
-            <span>{deckCompanions.length} Profiles in Deck</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-200/80 text-xs font-semibold text-stone-700 shrink-0 tabular-nums">
+            <span>{deckCompanions.length} Profiles</span>
           </div>
         </div>
       </div>
 
       {/* 2. COLLAPSIBLE COMPASS DIAL & RADAR CONTROLS */}
       {isFiltersExpanded && (
-        <div className="bg-white border border-amber-200/90 rounded-3xl p-4 sm:p-5 shadow-xs space-y-4 animate-fade-in">
+        <div className="bg-white border border-stone-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4 animate-fade-in">
           {/* Compass Alignment Dial Buttons */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold text-amber-950 uppercase tracking-wider flex items-center gap-1">
+              <span className="text-[11px] font-semibold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-emerald-700" />
                 <span>Life Alignment Compass Dial</span>
               </span>
-              <span className="text-[10px] text-amber-700 font-medium">Click a direction to filter matching companions</span>
+              <span className="text-[11px] text-stone-500">Click a direction to filter matching companions</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
               {COMPASS_DIRECTIONS.map((dir) => {
@@ -354,18 +351,21 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                       setCompassFocus(dir.id as any);
                       setSwipeIndex(0);
                     }}
-                    className={`p-2.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1 ${
+                    className={`p-3 rounded-xl border text-left transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
                       isSelected
-                        ? "bg-amber-950 border-amber-950 text-white shadow-xs"
-                        : "bg-amber-50/40 border-amber-100 hover:bg-amber-50 text-amber-900"
+                        ? "bg-stone-900 border-stone-900 text-white shadow-2xs"
+                        : "bg-stone-50/70 border-stone-200/80 hover:bg-stone-100/80 text-stone-800"
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm">{dir.icon}</span>
-                      {isSelected && <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded-full font-bold">Active</span>}
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-semibold">{dir.label}</span>
+                      {isSelected && (
+                        <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-semibold">
+                          Active
+                        </span>
+                      )}
                     </div>
-                    <span className="text-xs font-bold">{dir.label}</span>
-                    <span className={`text-[10px] line-clamp-1 ${isSelected ? "text-amber-200" : "text-amber-700"}`}>
+                    <span className={`text-[11px] line-clamp-1 ${isSelected ? "text-stone-300" : "text-stone-500"}`}>
                       {dir.desc}
                     </span>
                   </button>
@@ -374,22 +374,22 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
             </div>
           </div>
 
-          {/* Tinder-style GPS Nearby Radar & Location Presets */}
-          <div className="pt-3 border-t border-amber-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+          {/* GPS Proximity Radar & Location Presets */}
+          <div className="pt-3 border-t border-stone-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0">
                 <Navigation className="w-4 h-4" />
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-xs font-bold text-amber-950">Proximity Radar</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-850 font-bold border border-emerald-200">
+                  <span className="text-xs font-semibold text-stone-900">Proximity Radar</span>
+                  <span className="text-[11px] px-2 py-0.2 rounded-md bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/80">
                     {userLocation?.city || "Singapore"}
                   </span>
                 </div>
-                <p className="text-[10px] text-amber-700 font-medium truncate">
+                <p className="text-[11px] text-stone-500 truncate tabular-nums">
                   {userLocation?.latitude && userLocation?.longitude
-                    ? `GPS: ${userLocation.latitude.toFixed(2)}°, ${userLocation.longitude.toFixed(2)}° • ${deckCompanions.length} companions found`
+                    ? `GPS: ${userLocation.latitude.toFixed(2)}°, ${userLocation.longitude.toFixed(2)}° · ${deckCompanions.length} companions found`
                     : "Acquire GPS or choose a city preset"}
                 </p>
               </div>
@@ -400,7 +400,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                 type="button"
                 onClick={onDetectLocation}
                 disabled={isLocating}
-                className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-all inline-flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50 shadow-xs shrink-0"
+                className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
               >
                 {isLocating ? (
                   <>
@@ -409,8 +409,8 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                   </>
                 ) : (
                   <>
-                    <Radio className="w-3.5 h-3.5 text-emerald-200 animate-pulse" />
-                    <span>Acquire GPS 📡</span>
+                    <Radio className="w-3.5 h-3.5 text-emerald-200" />
+                    <span>Acquire GPS</span>
                   </>
                 )}
               </button>
@@ -420,10 +420,10 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                 onChange={(e) => {
                   if (e.target.value) onSelectPresetCity(e.target.value);
                 }}
-                className="bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 text-xs font-medium text-amber-900 focus:outline-none cursor-pointer max-w-[180px] truncate"
+                className="bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-stone-400 cursor-pointer max-w-[180px] truncate"
               >
                 <option value="" disabled>Presets ({locationPresetData.regionShortBadge})</option>
-                <optgroup label={`📍 ${locationPresetData.regionLabel}`}>
+                <optgroup label={locationPresetData.regionLabel}>
                   {locationPresetData.regionalPresets.map((preset) => (
                     <option key={preset.name} value={preset.name}>
                       {preset.flag ? `${preset.flag} ` : ""}{preset.label}
@@ -431,7 +431,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                   ))}
                 </optgroup>
                 {locationPresetData.otherPresets.length > 0 && (
-                  <optgroup label="🌐 Other World Regions">
+                  <optgroup label="Other World Regions">
                     {locationPresetData.otherPresets.map((preset) => (
                       <option key={preset.name} value={preset.name}>
                         {preset.flag ? `${preset.flag} ` : ""}{preset.label}
@@ -444,19 +444,19 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
           </div>
 
           {/* Radius Buttons & Closest Sort */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-amber-100/60">
-            <div className="flex items-center gap-1 flex-wrap">
-              <span className="text-[10px] font-bold text-amber-850 uppercase tracking-wider mr-1">Radius:</span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-stone-100">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider mr-1">Radius:</span>
               <button
                 type="button"
                 onClick={() => {
                   setOnlyShowNearby(false);
                   setSwipeIndex(0);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                   !onlyShowNearby
-                    ? "bg-amber-950 text-white shadow-xs"
-                    : "bg-amber-50 text-amber-850 hover:bg-amber-100 border border-amber-200/60"
+                    ? "bg-stone-900 text-white"
+                    : "bg-stone-50 text-stone-700 hover:bg-stone-100 border border-stone-200"
                 }`}
               >
                 All Distances
@@ -470,10 +470,10 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     setOnlyShowNearby(true);
                     setSwipeIndex(0);
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer tabular-nums ${
                     onlyShowNearby && nearbyRadiusMiles === radius
-                      ? "bg-emerald-700 text-white shadow-xs"
-                      : "bg-amber-50 text-amber-850 hover:bg-amber-100 border border-amber-200/60"
+                      ? "bg-emerald-700 text-white"
+                      : "bg-stone-50 text-stone-700 hover:bg-stone-100 border border-stone-200"
                   }`}
                 >
                   &lt; {radius} km
@@ -487,26 +487,26 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                 setSortByDistance(!sortByDistance);
                 setSwipeIndex(0);
               }}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1 self-start sm:self-auto ${
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1 self-start sm:self-auto ${
                 sortByDistance
-                  ? "bg-amber-800 text-white shadow-xs"
-                  : "bg-amber-50 text-amber-850 hover:bg-amber-100 border border-amber-200/60"
+                  ? "bg-stone-900 text-white"
+                  : "bg-stone-50 text-stone-700 hover:bg-stone-100 border border-stone-200"
               }`}
             >
               <LocateFixed className="w-3 h-3" />
-              <span>{sortByDistance ? "Closest First (Active)" : "Sort: Closest 📍"}</span>
+              <span>{sortByDistance ? "Closest First (Active)" : "Sort: Closest"}</span>
             </button>
           </div>
 
           {/* Detailed Criteria: Each Criterion on Its Own Dedicated Row with Bounded Width */}
-          <div className="pt-3 border-t border-amber-100 space-y-2.5">
+          <div className="pt-3 border-t border-stone-100 space-y-2.5">
             {/* Row 1: Keyword Search */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-              <label className="text-[10px] font-bold text-amber-900 uppercase tracking-wider sm:w-40 shrink-0">
+              <label className="text-[11px] font-semibold text-stone-600 uppercase tracking-wider sm:w-40 shrink-0">
                 Search Name or Bio
               </label>
               <div className="relative w-56 max-w-full">
-                <Search className="w-3.5 h-3.5 text-amber-600 absolute left-2.5 top-2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchKeyword}
@@ -515,14 +515,14 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     setSwipeIndex(0);
                   }}
                   placeholder="e.g. Architect, Yoga..."
-                  className="w-full bg-amber-50/40 border border-amber-200 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-amber-950 focus:outline-none focus:bg-white"
+                  className="w-full bg-stone-50/70 border border-stone-200 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white"
                 />
               </div>
             </div>
 
             {/* Row 2: Gender Select */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-              <label className="text-[10px] font-bold text-amber-900 uppercase tracking-wider sm:w-40 shrink-0">
+              <label className="text-[11px] font-semibold text-stone-600 uppercase tracking-wider sm:w-40 shrink-0">
                 Looking For
               </label>
               <select
@@ -531,7 +531,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                   setSearchGender(e.target.value);
                   setSwipeIndex(0);
                 }}
-                className="w-auto min-w-[140px] max-w-[180px] bg-amber-50/40 border border-amber-200 rounded-xl px-2.5 py-1.5 text-xs text-amber-950 focus:outline-none focus:bg-white cursor-pointer self-start sm:self-auto"
+                className="w-auto min-w-[140px] max-w-[180px] bg-stone-50/70 border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white cursor-pointer self-start sm:self-auto"
               >
                 <option value="All">All Gentlefolk</option>
                 <option value="Female">Gentlewoman</option>
@@ -541,8 +541,8 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
 
             {/* Row 3: Education Level Select */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-              <label className="text-[10px] font-bold text-amber-900 uppercase tracking-wider sm:w-40 shrink-0 flex items-center gap-1">
-                <GraduationCap className="w-3 h-3 text-amber-700" />
+              <label className="text-[11px] font-semibold text-stone-600 uppercase tracking-wider sm:w-40 shrink-0 flex items-center gap-1">
+                <GraduationCap className="w-3.5 h-3.5 text-stone-500" />
                 <span>Education Level</span>
               </label>
               <select
@@ -553,7 +553,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                   }
                   setSwipeIndex(0);
                 }}
-                className="w-auto min-w-[165px] max-w-[215px] bg-amber-50/40 border border-amber-200 rounded-xl px-2.5 py-1.5 text-xs text-amber-950 focus:outline-none focus:bg-white cursor-pointer self-start sm:self-auto"
+                className="w-auto min-w-[165px] max-w-[215px] bg-stone-50/70 border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white cursor-pointer self-start sm:self-auto"
               >
                 <option value="All">All Education Levels</option>
                 <option value="Doctorate / PhD">Doctorate / PhD</option>
@@ -567,9 +567,9 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
             </div>
 
             {/* Row 4: Age Range (Separate Row) */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 pt-1.5 border-t border-amber-100/60">
-              <label className="text-[10px] font-bold text-amber-900 uppercase tracking-wider sm:w-40 shrink-0">
-                Age Range ({searchAgeMin} – {searchAgeMax} yrs)
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 pt-1.5 border-t border-stone-100">
+              <label className="text-[11px] font-semibold text-stone-600 uppercase tracking-wider sm:w-40 shrink-0 tabular-nums">
+                Age Range ({searchAgeMin}–{searchAgeMax})
               </label>
               <div className="flex items-center gap-1.5 flex-wrap">
                 <select
@@ -583,7 +583,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     }
                     setSwipeIndex(0);
                   }}
-                  className="w-auto min-w-[90px] max-w-[110px] bg-amber-50/40 border border-amber-200 rounded-xl px-2 py-1.5 text-xs text-amber-950 focus:outline-none focus:bg-white cursor-pointer"
+                  className="w-auto min-w-[90px] max-w-[110px] bg-stone-50/70 border border-stone-200 rounded-xl px-2 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white cursor-pointer tabular-nums"
                 >
                   {AGE_OPTIONS.map((age) => (
                     <option key={age} value={age}>
@@ -591,7 +591,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     </option>
                   ))}
                 </select>
-                <span className="text-amber-500 text-xs">to</span>
+                <span className="text-stone-400 text-xs">to</span>
                 <select
                   aria-label="Maximum Age"
                   value={searchAgeMax}
@@ -603,7 +603,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     }
                     setSwipeIndex(0);
                   }}
-                  className="w-auto min-w-[90px] max-w-[110px] bg-amber-50/40 border border-amber-200 rounded-xl px-2 py-1.5 text-xs text-amber-950 focus:outline-none focus:bg-white cursor-pointer"
+                  className="w-auto min-w-[90px] max-w-[110px] bg-stone-50/70 border border-stone-200 rounded-xl px-2 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white cursor-pointer tabular-nums"
                 >
                   {AGE_OPTIONS.map((age) => (
                     <option key={age} value={age}>
@@ -616,8 +616,8 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
 
             {/* Row 5: Height Range (Separate Row) */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-              <label className="text-[10px] font-bold text-amber-900 uppercase tracking-wider sm:w-40 shrink-0 flex items-center gap-1">
-                <Ruler className="w-3 h-3 text-amber-700" />
+              <label className="text-[11px] font-semibold text-stone-600 uppercase tracking-wider sm:w-40 shrink-0 flex items-center gap-1">
+                <Ruler className="w-3.5 h-3.5 text-stone-500" />
                 <span>Height Range</span>
               </label>
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -632,7 +632,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     }
                     setSwipeIndex(0);
                   }}
-                  className="w-auto min-w-[115px] max-w-[140px] bg-amber-50/40 border border-amber-200 rounded-xl px-2 py-1.5 text-xs text-amber-950 focus:outline-none focus:bg-white cursor-pointer"
+                  className="w-auto min-w-[115px] max-w-[140px] bg-stone-50/70 border border-stone-200 rounded-xl px-2 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white cursor-pointer tabular-nums"
                 >
                   {HEIGHT_OPTIONS.map((h) => (
                     <option key={h} value={h}>
@@ -640,7 +640,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     </option>
                   ))}
                 </select>
-                <span className="text-amber-500 text-xs">to</span>
+                <span className="text-stone-400 text-xs">to</span>
                 <select
                   aria-label="Maximum Height"
                   value={searchHeightMax}
@@ -652,7 +652,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     }
                     setSwipeIndex(0);
                   }}
-                  className="w-auto min-w-[115px] max-w-[140px] bg-amber-50/40 border border-amber-200 rounded-xl px-2 py-1.5 text-xs text-amber-950 focus:outline-none focus:bg-white cursor-pointer"
+                  className="w-auto min-w-[115px] max-w-[140px] bg-stone-50/70 border border-stone-200 rounded-xl px-2 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-stone-400 focus:bg-white cursor-pointer tabular-nums"
                 >
                   {HEIGHT_OPTIONS.map((h) => (
                     <option key={h} value={h}>
@@ -667,20 +667,20 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
           {/* Hobbies Quick Tags */}
           <div className="pt-2">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[10px] font-bold text-amber-900 uppercase tracking-wider">
+              <span className="text-[11px] font-semibold text-stone-600 uppercase tracking-wider tabular-nums">
                 Filter by Passions & Hobbies ({searchSelectedHobbies.length} selected)
               </span>
               {searchSelectedHobbies.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setSearchSelectedHobbies([])}
-                  className="text-[10px] text-rose-700 font-bold hover:underline cursor-pointer"
+                  className="text-[11px] text-rose-700 font-semibold hover:underline cursor-pointer"
                 >
                   Clear Hobbies ✕
                 </button>
               )}
             </div>
-            <div className="flex flex-wrap gap-1 max-h-[85px] overflow-y-auto p-1.5 bg-amber-50/30 rounded-xl border border-amber-100">
+            <div className="flex flex-wrap gap-1.5 max-h-[88px] overflow-y-auto p-2 bg-stone-50/70 rounded-xl border border-stone-200/80">
               {INTERESTS_PRESETS.map((hobby) => {
                 const isSelected = searchSelectedHobbies.includes(hobby);
                 return (
@@ -688,10 +688,10 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     key={hobby}
                     type="button"
                     onClick={() => toggleHobby(hobby)}
-                    className={`text-[11px] px-2 py-0.5 rounded-lg border transition-all cursor-pointer ${
+                    className={`text-[11px] px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                       isSelected
-                        ? "bg-amber-950 border-amber-950 text-white font-medium shadow-2xs"
-                        : "bg-white border-amber-150 text-amber-900 hover:bg-amber-50"
+                        ? "bg-stone-900 border-stone-900 text-white font-medium"
+                        : "bg-white border-stone-200 text-stone-700 hover:bg-stone-100"
                     }`}
                   >
                     {isSelected ? `✓ ${hobby}` : `+ ${hobby}`}
@@ -705,45 +705,45 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
 
       {/* 3. ACTIVE FILTERS SUMMARY BAR */}
       {hasActiveCompassFilters && (
-        <div className="bg-amber-50/90 border border-amber-200/90 rounded-2xl p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs shadow-2xs">
+        <div className="bg-white border border-stone-200/90 rounded-xl p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs shadow-2xs">
           <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-            <span className="inline-flex items-center gap-1 font-bold text-amber-950 shrink-0">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-amber-700" />
+            <span className="inline-flex items-center gap-1 font-semibold text-stone-800 shrink-0">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-stone-500" />
               <span>Active:</span>
             </span>
             {searchGender !== "All" && (
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold border border-amber-200">
+              <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 text-[11px] font-semibold border border-stone-200">
                 {searchGender}
               </span>
             )}
             {searchEducationLevel !== "All" && (
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold border border-amber-200 inline-flex items-center gap-1">
-                <GraduationCap className="w-3 h-3 text-amber-700" />
+              <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 text-[11px] font-semibold border border-stone-200 inline-flex items-center gap-1">
+                <GraduationCap className="w-3 h-3 text-stone-600" />
                 <span>{searchEducationLevel}</span>
               </span>
             )}
             {(searchAgeMin > 35 || searchAgeMax < 85) && (
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold border border-amber-200">
+              <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 text-[11px] font-semibold border border-stone-200 tabular-nums">
                 Age {searchAgeMin}–{searchAgeMax}
               </span>
             )}
             {compassFocus !== "all" && (
-              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold border border-emerald-200">
-                🧭 {compassFocus}
+              <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-900 text-[11px] font-semibold border border-emerald-200 capitalize">
+                {compassFocus}
               </span>
             )}
             {searchSelectedHobbies.length > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold border border-amber-200">
+              <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 text-[11px] font-semibold border border-stone-200 tabular-nums">
                 {searchSelectedHobbies.length} {searchSelectedHobbies.length === 1 ? "hobby" : "hobbies"}
               </span>
             )}
             {searchKeyword.trim() && (
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold border border-amber-200 max-w-[120px] truncate">
+              <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 text-[11px] font-semibold border border-stone-200 max-w-[120px] truncate">
                 "{searchKeyword}"
               </span>
             )}
-            <span className="text-[11px] text-amber-800 font-bold ml-1">
-              ({deckCompanions.length} matching of {matches.length} companions)
+            <span className="text-[11px] text-stone-500 font-medium ml-1 tabular-nums">
+              ({deckCompanions.length} of {matches.length} companions)
             </span>
           </div>
 
@@ -751,7 +751,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
             <button
               type="button"
               onClick={onResetAllFilters}
-              className="px-2.5 py-1 text-[11px] font-bold bg-white text-amber-900 hover:bg-amber-100 border border-amber-200 rounded-lg transition-all cursor-pointer shadow-2xs"
+              className="px-2.5 py-1 text-[11px] font-semibold bg-stone-50 text-stone-700 hover:bg-stone-100 border border-stone-200 rounded-lg transition-colors cursor-pointer"
             >
               Reset Filters ✕
             </button>
@@ -759,32 +759,32 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
         </div>
       )}
 
-      {/* 4. RESULTS SECTION: GRID OR DECK */}
+      {/* 4. RESULTS SECTION */}
       {loadingMatches ? (
         <div className="py-20 flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-amber-700" />
-          <p className="text-xs text-amber-700 font-medium">Tending to companion profiles...</p>
+          <Loader2 className="w-7 h-7 animate-spin text-stone-600" />
+          <p className="text-xs text-stone-500 font-medium">Loading companion profiles...</p>
         </div>
       ) : deckCompanions.length === 0 ? (
-        <div className="py-16 text-center text-amber-900 bg-white border border-amber-150 rounded-3xl p-8 space-y-4">
-          <div className="w-14 h-14 rounded-full bg-amber-50 flex items-center justify-center mx-auto border border-amber-200">
-            <LocateFixed className="w-7 h-7 text-amber-700" />
+        <div className="py-16 text-center text-stone-900 bg-white border border-stone-200/90 rounded-2xl p-8 space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-stone-100 flex items-center justify-center mx-auto border border-stone-200">
+            <LocateFixed className="w-6 h-6 text-stone-600" />
           </div>
-          <h3 className="font-serif font-bold text-lg text-amber-950">
+          <h3 className="font-serif font-semibold text-lg text-stone-900">
             {onlyShowNearby
               ? `No Companions Found Within ${nearbyRadiusMiles} km`
               : "No Companions Match Your Active Criteria"}
           </h3>
-          <p className="text-xs text-amber-700 max-w-sm mx-auto">
+          <p className="text-xs text-stone-500 max-w-sm mx-auto">
             Try expanding your search radius, selecting another city preset, or resetting filters.
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             <button
               type="button"
               onClick={onResetAllFilters}
-              className="px-4 py-2 bg-amber-950 text-white rounded-xl text-xs font-bold hover:bg-amber-900 transition-all cursor-pointer shadow-xs"
+              className="px-4 py-2 bg-stone-900 text-white rounded-xl text-xs font-semibold hover:bg-stone-800 transition-colors cursor-pointer"
             >
-              Reset All Filters ✕
+              Reset All Filters
             </button>
             {onlyShowNearby && (
               <button
@@ -794,7 +794,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                   setOnlyShowNearby(true);
                   setSwipeIndex(0);
                 }}
-                className="px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold hover:bg-emerald-800 transition-all cursor-pointer shadow-xs"
+                className="px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-semibold hover:bg-emerald-800 transition-colors cursor-pointer"
               >
                 Expand to &lt; 200 km
               </button>
@@ -805,31 +805,32 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
         /* ======================== CARD DECK VIEW ======================== */
         <div className="space-y-4 w-full max-w-full min-w-0">
           {swipeIndex >= deckCompanions.length ? (
-          <div className="bg-white border border-amber-150/40 rounded-3xl p-8 text-center shadow-md animate-fade-in my-6">
-            <div className="w-16 h-16 rounded-full bg-amber-50 flex items-center justify-center mx-auto mb-4 border border-amber-200">
-              <Compass className="w-8 h-8 text-amber-700 animate-pulse-subtle" />
+          <div className="bg-white border border-stone-200/90 rounded-2xl p-8 text-center shadow-2xs animate-fade-in my-6">
+            <div className="w-14 h-14 rounded-2xl bg-stone-100 flex items-center justify-center mx-auto mb-4 border border-stone-200">
+              <Compass className="w-7 h-7 text-stone-700" />
             </div>
-            <h3 className="font-serif font-bold text-xl text-amber-950 mb-2">
+            <h3 className="font-serif font-semibold text-xl text-stone-900 mb-2">
               You Have Reviewed All Companions in This Range
             </h3>
-            <p className="text-sm text-amber-900 leading-relaxed mb-6">
-              You have explored all {deckCompanions.length} matching cards. Restart your deck or open the Dialogue Salon to message!
+            <p className="text-sm text-stone-600 leading-relaxed mb-6">
+              You have explored all {deckCompanions.length} matching cards. Restart your deck or open the Dialogue Salon to message.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setSwipeIndex(0)}
-                className="px-5 py-2.5 bg-amber-950 text-white rounded-xl font-bold hover:bg-amber-900 transition-all cursor-pointer text-xs uppercase tracking-wider shadow-sm inline-flex items-center justify-center"
+                className="px-5 py-2.5 bg-stone-900 text-white rounded-xl font-semibold hover:bg-stone-800 transition-colors cursor-pointer text-xs inline-flex items-center justify-center gap-1.5"
               >
-                Restart Discovery Deck 🔄
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Restart Discovery Deck</span>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("conversations")}
-                className="px-5 py-2.5 bg-amber-50 border border-amber-200 text-amber-950 rounded-xl font-bold hover:bg-amber-100 transition-all cursor-pointer text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2"
+                className="px-5 py-2.5 bg-white border border-stone-200 text-stone-800 rounded-xl font-semibold hover:bg-stone-50 transition-colors cursor-pointer text-xs inline-flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4 text-rose-500" />
-                <span>Open Dialogue Salon 💬</span>
+                <span>Open Dialogue Salon</span>
               </button>
             </div>
           </div>
@@ -846,26 +847,26 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
               <div className="relative w-full max-w-full min-w-0 space-y-4">
                 {/* Salon Admirers Vault Notification Bar */}
                 {admirerCount > 0 && onOpenVault && (
-                  <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-amber-900 via-amber-950 to-stone-900 text-white px-4 sm:px-5 py-3 rounded-2xl shadow-sm flex-wrap">
+                  <div className="flex items-center justify-between gap-3 bg-stone-900 text-white px-4 sm:px-5 py-3 rounded-2xl shadow-2xs flex-wrap">
                     <div className="flex items-center gap-2.5">
-                      <span className="p-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                      <span className="p-1.5 rounded-xl bg-white/10 text-rose-400">
                         <Heart className="w-4 h-4 fill-rose-400 text-rose-400" />
                       </span>
                       <div>
-                        <span className="font-serif font-bold text-xs sm:text-sm text-amber-100">
+                        <span className="font-serif font-semibold text-sm text-white tabular-nums">
                           {admirerCount} Mature Companions Expressed Interest in You
                         </span>
-                        <span className="hidden sm:inline text-xs text-amber-300/80 ml-2">
-                          • Private Salon Vault
+                        <span className="hidden sm:inline text-xs text-stone-300 ml-2">
+                          · Private Salon Vault
                         </span>
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={onOpenVault}
-                      className="px-3.5 py-1.5 rounded-xl bg-amber-200 hover:bg-white text-amber-950 font-bold text-xs shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-stone-900 font-semibold text-xs transition-colors cursor-pointer inline-flex items-center gap-1.5"
                     >
-                      <Unlock className="w-3.5 h-3.5 text-amber-800" />
+                      <Unlock className="w-3.5 h-3.5 text-stone-700" />
                       <span>Open Admirers Vault</span>
                     </button>
                   </div>
@@ -893,7 +894,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                   type="button"
                   onClick={() => setSwipeIndex((prev) => Math.max(0, prev - 1))}
                   disabled={swipeIndex <= 0}
-                  className="hidden md:flex absolute left-[-20px] lg:left-[-28px] top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/95 border border-amber-200/90 text-amber-900 hover:bg-amber-100 disabled:opacity-30 disabled:pointer-events-none shadow-md items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95"
+                  className="hidden md:flex absolute left-[-20px] lg:left-[-24px] top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white border border-stone-200 text-stone-700 hover:bg-stone-50 disabled:opacity-30 disabled:pointer-events-none shadow-sm items-center justify-center transition-all cursor-pointer"
                   title="Previous Companion (Left Arrow)"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -903,33 +904,31 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                   type="button"
                   onClick={() => setSwipeIndex((prev) => Math.min(deckCompanions.length - 1, prev + 1))}
                   disabled={swipeIndex >= deckCompanions.length - 1}
-                  className="hidden md:flex absolute right-[-20px] lg:right-[-28px] top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/95 border border-amber-200/90 text-amber-900 hover:bg-amber-100 disabled:opacity-30 disabled:pointer-events-none shadow-md items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95"
+                  className="hidden md:flex absolute right-[-20px] lg:right-[-24px] top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white border border-stone-200 text-stone-700 hover:bg-stone-50 disabled:opacity-30 disabled:pointer-events-none shadow-sm items-center justify-center transition-all cursor-pointer"
                   title="Next Companion (Right Arrow)"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
 
                 {/* Dignified Companion Showcase Card Container */}
-                <div className="bg-[#FAF8F5] border-2 border-amber-100/90 rounded-3xl p-4 sm:p-6 md:p-7 shadow-md relative overflow-hidden z-10 animate-fade-in space-y-4">
-                  <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-600 via-amber-200 to-emerald-600"></div>
-
+                <div className="bg-white border border-stone-200/90 rounded-2xl p-4 sm:p-6 md:p-7 shadow-xs relative overflow-hidden z-10 animate-fade-in space-y-5">
                   {/* Respectful Status Stamp Overlay */}
                   {swipeDirection && (
                     <div className="absolute inset-0 flex items-center justify-center bg-stone-900/30 backdrop-blur-xs z-30 transition-all duration-200 animate-fade-in">
                       {swipeDirection === "right" && (
-                        <div className="border-4 border-emerald-600 text-emerald-700 font-bold uppercase text-2xl px-6 py-3 rounded-2xl rotate-[-8deg] tracking-wider bg-white/95 shadow-xl flex items-center gap-2">
-                          <Heart className="w-6 h-6 fill-emerald-600 text-emerald-600" />
+                        <div className="border-2 border-emerald-600 text-emerald-700 font-bold uppercase text-xl px-5 py-2.5 rounded-2xl rotate-[-6deg] tracking-wider bg-white/95 shadow-lg flex items-center gap-2">
+                          <Heart className="w-5 h-5 fill-emerald-600 text-emerald-600" />
                           <span>INTEREST EXPRESSED</span>
                         </div>
                       )}
                       {swipeDirection === "left" && (
-                        <div className="border-4 border-amber-700 text-amber-800 font-bold uppercase text-2xl px-6 py-3 rounded-2xl rotate-[8deg] tracking-wider bg-white/95 shadow-xl">
+                        <div className="border-2 border-stone-700 text-stone-800 font-bold uppercase text-xl px-5 py-2.5 rounded-2xl rotate-[6deg] tracking-wider bg-white/95 shadow-lg">
                           NEXT COMPANION
                         </div>
                       )}
                       {swipeDirection === "super" && (
-                        <div className="border-4 border-amber-600 text-amber-700 font-bold uppercase text-2xl px-6 py-3 rounded-2xl rotate-[-4deg] tracking-wider bg-white/95 shadow-xl flex items-center gap-2">
-                          <Sparkles className="w-6 h-6 fill-amber-500 text-amber-500" />
+                        <div className="border-2 border-amber-600 text-amber-800 font-bold uppercase text-xl px-5 py-2.5 rounded-2xl rotate-[-4deg] tracking-wider bg-white/95 shadow-lg flex items-center gap-2">
+                          <Sparkles className="w-5 h-5 fill-amber-500 text-amber-500" />
                           <span>DEEP ALIGNMENT</span>
                         </div>
                       )}
@@ -937,17 +936,17 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                   )}
 
                   {/* Top Deck Navigation Stepper & Badge */}
-                  <div className="flex justify-between items-center text-xs font-bold text-amber-900 uppercase tracking-wider flex-wrap gap-2 pt-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-sans text-amber-800">
+                  <div className="flex justify-between items-center text-xs font-semibold text-stone-700 flex-wrap gap-2">
+                    <div className="flex items-center gap-2 tabular-nums">
+                      <span className="text-stone-600">
                         Profile {swipeIndex + 1} of {deckCompanions.length}
                       </span>
-                      <span className="text-amber-300">•</span>
+                      <span className="text-stone-300">·</span>
                       <button
                         type="button"
                         onClick={() => setSwipeIndex((prev) => Math.max(0, prev - 1))}
                         disabled={swipeIndex <= 0}
-                        className="px-2 py-0.5 rounded-md bg-amber-100/80 hover:bg-amber-200/80 disabled:opacity-30 text-amber-900 cursor-pointer font-bold normal-case text-xs transition-colors"
+                        className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200/70 disabled:opacity-35 text-stone-800 cursor-pointer font-semibold text-xs transition-colors"
                         title="Previous Profile"
                       >
                         ‹ Prev
@@ -956,25 +955,25 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                         type="button"
                         onClick={() => setSwipeIndex((prev) => Math.min(deckCompanions.length - 1, prev + 1))}
                         disabled={swipeIndex >= deckCompanions.length - 1}
-                        className="px-2 py-0.5 rounded-md bg-amber-100/80 hover:bg-amber-200/80 disabled:opacity-30 text-amber-900 cursor-pointer font-bold normal-case text-xs transition-colors"
+                        className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200/70 disabled:opacity-35 text-stone-800 cursor-pointer font-semibold text-xs transition-colors"
                         title="Next Profile"
                       >
                         Next ›
                       </button>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-emerald-900 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 text-xs font-bold shadow-2xs">
+                    <span className="inline-flex items-center gap-1.5 text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/80 text-[11px] font-semibold">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Next Chapter Verified Member</span>
+                      <span>Verified Member</span>
                     </span>
                   </div>
 
                   {/* BIG PROFILE PHOTO SHOWCASE WITH KEY BIO-DATA OVERLAY */}
-                  <div className="relative w-full h-80 sm:h-96 md:h-[430px] rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-900/10 shadow-md bg-stone-100 group select-none">
+                  <div className="relative w-full h-80 sm:h-96 md:h-[430px] rounded-2xl overflow-hidden border border-stone-200 bg-stone-100 group select-none">
                     {currentCompanion.photoUrl && !imageLoadErrors[currentCompanion.id] ? (
                       <img
                         src={currentCompanion.photoUrl}
                         alt={currentCompanion.name}
-                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-101"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.01]"
                         referrerPolicy="no-referrer"
                         onError={() => setImageLoadErrors((prev) => ({ ...prev, [currentCompanion.id]: 1 }))}
                       />
@@ -998,12 +997,12 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
 
                     {/* Top Floating Badges on Photo */}
                     <div className="absolute top-3 inset-x-3 sm:inset-x-4 flex items-center justify-between pointer-events-none gap-2 z-10">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-stone-900 border border-amber-200/80 text-xs font-bold shadow-sm">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md text-stone-900 border border-stone-200/80 text-xs font-semibold shadow-2xs">
                         <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
                         <span>Verified Profile</span>
                       </span>
 
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-900/80 backdrop-blur-md text-amber-100 border border-white/20 text-xs font-semibold shadow-sm">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-900/80 backdrop-blur-md text-stone-100 border border-white/15 text-xs font-medium shadow-2xs">
                         <Compass className="w-3.5 h-3.5 text-amber-300" />
                         <span>{currentCompanion.chapterTheme}</span>
                       </span>
@@ -1011,47 +1010,44 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
 
                     {/* Bottom Dark Vignette Overlay with Prominent Name, Age, Location, & Goal */}
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/95 via-stone-950/65 to-transparent pt-24 pb-5 px-5 sm:px-7 text-white text-left z-10">
-                      {/* Name and Age */}
                       <div className="flex items-baseline justify-between gap-3 flex-wrap">
-                        <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight drop-shadow-sm flex items-baseline gap-2.5">
+                        <h2 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight flex items-baseline gap-2.5 tabular-nums">
                           <span>{currentCompanion.name}</span>
-                          <span className="font-sans text-xl sm:text-2xl font-light text-amber-200">
-                            ({currentCompanion.age})
+                          <span className="font-sans text-xl sm:text-2xl font-normal text-stone-300">
+                            {currentCompanion.age}
                           </span>
                           {currentCompanion.gender && (
-                            <span className="text-xs font-sans font-medium px-2.5 py-0.5 rounded-full bg-white/20 text-white/95 border border-white/30 backdrop-blur-xs">
+                            <span className="text-xs font-sans font-medium px-2 py-0.5 rounded-md bg-white/15 text-white/95 border border-white/20 backdrop-blur-xs">
                               {currentCompanion.gender}
                             </span>
                           )}
                         </h2>
                       </div>
 
-                      {/* Location & Distance */}
-                      <div className="flex items-center gap-2 mt-2 text-sm sm:text-base font-medium text-amber-50/95 flex-wrap">
+                      <div className="flex items-center gap-2.5 mt-2 text-sm font-medium text-stone-100 flex-wrap tabular-nums">
                         <span className="flex items-center gap-1 text-emerald-300 font-semibold">
                           <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
                           <span>{currentCompanion.location}</span>
                         </span>
                         {currentCompanion.distanceMiles !== undefined && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/30 backdrop-blur-xs border border-emerald-400/40 text-emerald-200 text-xs font-bold">
-                            📍 {formatDistance(currentCompanion.distanceMiles, currentCompanion.distanceKm)} away
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/25 backdrop-blur-xs border border-emerald-400/35 text-emerald-200 text-xs font-semibold">
+                            {formatDistance(currentCompanion.distanceMiles, currentCompanion.distanceKm)} away
                           </span>
                         )}
                       </div>
 
-                      {/* Occupation & Relationship Goal */}
                       <div className="flex items-center gap-2 mt-2.5 text-xs flex-wrap">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-stone-900/70 backdrop-blur-xs border border-amber-400/30 text-amber-200 font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-900/75 backdrop-blur-xs border border-white/15 text-stone-100 font-medium">
                           <Briefcase className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                           <span>{currentCompanion.occupation}</span>
                         </span>
                         {currentCompanion.educationLevel && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-stone-900/70 backdrop-blur-xs border border-indigo-400/30 text-indigo-200 font-medium">
-                            <GraduationCap className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-900/75 backdrop-blur-xs border border-white/15 text-stone-100 font-medium">
+                            <GraduationCap className="w-3.5 h-3.5 text-sky-300 shrink-0" />
                             <span>{currentCompanion.educationLevel}</span>
                           </span>
                         )}
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-950/70 backdrop-blur-xs border border-rose-400/30 text-rose-200 font-medium">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-950/75 backdrop-blur-xs border border-rose-400/25 text-rose-100 font-medium">
                           <Heart className="w-3.5 h-3.5 fill-rose-300 text-rose-300 shrink-0" />
                           <span>Seeking: {currentCompanion.relationshipGoal}</span>
                         </span>
@@ -1060,17 +1056,17 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                   </div>
 
                   {/* KEY BIO-DATA DOSSIER: LIFE STORY & INTRODUCTION */}
-                  <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 sm:p-5 text-left shadow-2xs">
-                    <div className="flex items-center justify-between text-xs font-bold text-amber-900 uppercase tracking-wider mb-2">
+                  <div className="bg-stone-50/80 border border-stone-200/80 rounded-xl p-4 sm:p-5 text-left">
+                    <div className="flex items-center justify-between text-xs font-semibold text-stone-700 mb-2">
                       <span className="flex items-center gap-1.5">
-                        <BookOpen className="w-4 h-4 text-amber-700" />
+                        <BookOpen className="w-4 h-4 text-stone-500" />
                         <span>Life Story & Personal Introduction</span>
                       </span>
-                      <span className="text-[11px] font-sans font-medium text-amber-700 normal-case">
+                      <span className="text-[11px] font-medium text-stone-500">
                         {currentCompanion.chapterTheme}
                       </span>
                     </div>
-                    <p className="text-sm sm:text-base text-amber-950 leading-relaxed italic font-serif">
+                    <p className="text-sm sm:text-base text-stone-800 leading-relaxed italic font-serif">
                       "{currentCompanion.bio}"
                     </p>
                   </div>
@@ -1092,20 +1088,19 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                     const promptRefl = getCompanionPromptReflection(currentCompanion.id);
                     if (!promptRefl) return null;
                     return (
-                      <div className="bg-[#FAF7F2] border border-amber-200/90 rounded-2xl p-4 text-left shadow-2xs space-y-2.5 transition-all">
+                      <div className="bg-stone-50/80 border border-stone-200/80 rounded-xl p-4 text-left space-y-2.5">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-1.5">
-                            <span className="text-base">{promptRefl.promptIcon}</span>
+                          <span className="text-xs font-semibold text-stone-800 flex items-center gap-1.5">
                             <span>{currentCompanion.name}'s Prompt Reflection</span>
                           </span>
-                          <span className="text-[10px] text-amber-700 font-semibold bg-amber-100/80 px-2 py-0.5 rounded-full border border-amber-200/60">
+                          <span className="text-[11px] text-stone-600 font-medium bg-white px-2 py-0.5 rounded-md border border-stone-200">
                             {promptRefl.promptCategory}
                           </span>
                         </div>
-                        <p className="text-[11px] font-semibold text-amber-800 italic">
-                          "{promptRefl.promptTitle}"
+                        <p className="text-xs font-medium text-stone-600">
+                          {promptRefl.promptTitle}
                         </p>
-                        <p className="text-xs sm:text-sm text-amber-950 italic font-serif leading-relaxed pl-3 border-l-2 border-amber-300">
+                        <p className="text-xs sm:text-sm text-stone-900 italic font-serif leading-relaxed bg-white p-3 rounded-lg border border-stone-200/70">
                           "{promptRefl.reflection}"
                         </p>
                         <div className="pt-1 flex justify-end">
@@ -1118,7 +1113,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                               }
                               setActiveTab("conversations");
                             }}
-                            className="px-3 py-1.5 rounded-xl bg-amber-950 hover:bg-amber-900 text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs hover:scale-102 active:scale-98"
+                            className="px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5"
                           >
                             <MessageSquare className="w-3.5 h-3.5 text-rose-300" />
                             <span>Reply in 1-on-1 Dialogue</span>
@@ -1130,52 +1125,52 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
 
                   {/* KEY BIO-DATA METRICS TILES */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-left">
-                    <div className="bg-white border border-amber-200/70 rounded-xl p-3 shadow-2xs">
-                      <p className="text-[10px] uppercase tracking-wider text-amber-600 font-bold">Age & Height</p>
-                      <p className="text-xs font-bold text-amber-950 mt-1 flex items-center gap-1">
-                        <Ruler className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <div className="bg-stone-50/70 border border-stone-200/80 rounded-xl p-3">
+                      <p className="text-[11px] text-stone-500 font-medium">Age & Height</p>
+                      <p className="text-xs font-semibold text-stone-900 mt-1 flex items-center gap-1 tabular-nums">
+                        <Ruler className="w-3.5 h-3.5 text-stone-500 shrink-0" />
                         <span>{currentCompanion.age} yrs</span>
-                        {currentCompanion.height && <span>• {formatHeight(currentCompanion.height)}</span>}
+                        {currentCompanion.height && <span>· {formatHeight(currentCompanion.height)}</span>}
                       </p>
                     </div>
-                    <div className="bg-white border border-amber-200/70 rounded-xl p-3 shadow-2xs">
-                      <p className="text-[10px] uppercase tracking-wider text-amber-600 font-bold">Vocation</p>
-                      <p className="text-xs font-bold text-amber-950 mt-1 truncate" title={currentCompanion.occupation}>
+                    <div className="bg-stone-50/70 border border-stone-200/80 rounded-xl p-3">
+                      <p className="text-[11px] text-stone-500 font-medium">Vocation</p>
+                      <p className="text-xs font-semibold text-stone-900 mt-1 truncate" title={currentCompanion.occupation}>
                         {currentCompanion.occupation}
                       </p>
                     </div>
-                    <div className="bg-white border border-amber-200/70 rounded-xl p-3 shadow-2xs">
-                      <p className="text-[10px] uppercase tracking-wider text-indigo-600 font-bold flex items-center gap-1">
-                        <GraduationCap className="w-3 h-3 text-indigo-600 shrink-0" />
+                    <div className="bg-stone-50/70 border border-stone-200/80 rounded-xl p-3">
+                      <p className="text-[11px] text-stone-500 font-medium flex items-center gap-1">
+                        <GraduationCap className="w-3 h-3 text-stone-500 shrink-0" />
                         <span>Education</span>
                       </p>
-                      <p className="text-xs font-bold text-amber-950 mt-1 truncate" title={currentCompanion.educationLevel || "Independent Scholar"}>
+                      <p className="text-xs font-semibold text-stone-900 mt-1 truncate" title={currentCompanion.educationLevel || "Independent Scholar"}>
                         {currentCompanion.educationLevel || "Independent Scholar"}
                       </p>
                     </div>
-                    <div className="bg-white border border-amber-200/70 rounded-xl p-3 shadow-2xs">
-                      <p className="text-[10px] uppercase tracking-wider text-amber-600 font-bold">Location</p>
-                      <p className="text-xs font-bold text-amber-950 mt-1 truncate" title={currentCompanion.location}>
+                    <div className="bg-stone-50/70 border border-stone-200/80 rounded-xl p-3">
+                      <p className="text-[11px] text-stone-500 font-medium">Location</p>
+                      <p className="text-xs font-semibold text-stone-900 mt-1 truncate" title={currentCompanion.location}>
                         {currentCompanion.location}
                       </p>
                     </div>
-                    <div className="bg-white border border-amber-200/70 rounded-xl p-3 shadow-2xs">
-                      <p className="text-[10px] uppercase tracking-wider text-rose-600 font-bold">Seeking Goal</p>
-                      <p className="text-xs font-bold text-rose-700 mt-1 truncate" title={currentCompanion.relationshipGoal}>
+                    <div className="bg-stone-50/70 border border-stone-200/80 rounded-xl p-3">
+                      <p className="text-[11px] text-stone-500 font-medium">Seeking Goal</p>
+                      <p className="text-xs font-semibold text-rose-700 mt-1 truncate" title={currentCompanion.relationshipGoal}>
                         {currentCompanion.relationshipGoal}
                       </p>
                     </div>
                   </div>
 
                   {/* PASSIONS & SHARED LEISURE INTERESTS */}
-                  <div className="text-left bg-white border border-amber-200/70 rounded-2xl p-4 shadow-2xs space-y-2">
+                  <div className="text-left bg-stone-50/60 border border-stone-200/80 rounded-xl p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider">
+                      <h4 className="text-xs font-semibold text-stone-700">
                         Passions & Leisure Interests
                       </h4>
                       {sharedHobbies.length > 0 && (
-                        <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                          ★ {sharedHobbies.length} Shared with You
+                        <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200 tabular-nums">
+                          {sharedHobbies.length} Shared with You
                         </span>
                       )}
                     </div>
@@ -1185,13 +1180,13 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                         return (
                           <span
                             key={interest}
-                            className={`text-xs px-2.5 py-1 rounded-lg font-medium border transition-all ${
+                            className={`text-xs px-2.5 py-1 rounded-lg font-medium border ${
                               isShared
-                                ? "bg-emerald-100 border-emerald-300 text-emerald-950 font-bold shadow-2xs"
-                                : "bg-amber-50/60 border-amber-200/60 text-amber-900"
+                                ? "bg-emerald-50 border-emerald-200 text-emerald-900 font-semibold"
+                                : "bg-white border-stone-200 text-stone-700"
                             }`}
                           >
-                            {isShared ? `★ ${interest}` : interest}
+                            {isShared ? `✓ ${interest}` : interest}
                           </span>
                         );
                       })}
@@ -1200,59 +1195,50 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
 
                   {/* CORE VALUES & PHILOSOPHY */}
                   {currentCompanion.values && currentCompanion.values.length > 0 && (
-                    <div className="text-left bg-white border border-amber-200/70 rounded-2xl p-3.5 shadow-2xs">
-                      <h4 className="text-[10px] font-bold text-amber-700 uppercase tracking-wider mb-2">
-                        Core Values & Guiding Principles
+                    <div className="text-left pt-1">
+                      <h4 className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1.5">
+                        Core Values
                       </h4>
-                      <div className="flex flex-wrap gap-1.5">
-                        {currentCompanion.values.map((val) => (
-                          <span
-                            key={val}
-                            className="text-xs px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-medium"
-                          >
-                            ✦ {val}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="text-xs text-stone-700 font-medium">
+                        {currentCompanion.values.join(" · ")}
+                      </p>
                     </div>
                   )}
 
                   {/* COMPATIBILITY ACCORDION */}
-                  <div className="pt-2 border-t border-amber-200/60">
+                  <div className="pt-3 border-t border-stone-100">
                     <div className="flex justify-start">
                       <button
                         type="button"
                         onClick={() => setIsQuizExpanded(!isQuizExpanded)}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200/80 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition-all cursor-pointer shadow-2xs"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 text-xs font-semibold text-emerald-900 transition-colors cursor-pointer tabular-nums"
                       >
                         <span className="flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-emerald-600 fill-emerald-100" />
+                          <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
                           {companionReport ? `AI Harmony Alignment (${companionReport.matchScore}%)` : "Assess AI Harmony & Compatibility"}
                         </span>
-                        <span className="text-[10px] transition-transform duration-200" style={{ transform: isQuizExpanded ? "rotate(180deg)" : "rotate(0deg)" }}>
-                          ▼
-                        </span>
+                        {isQuizExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       </button>
                     </div>
 
                     {isQuizExpanded && (
-                      <div className="mt-3 text-left space-y-4 animate-fade-in bg-emerald-50/30 p-4 rounded-2xl border border-emerald-100/60">
+                      <div className="mt-3 text-left space-y-4 animate-fade-in bg-stone-50/80 p-4 rounded-xl border border-stone-200/80">
                         {companionReport ? (
                           <div className="space-y-3">
                             <div className="flex items-center justify-between">
-                              <h4 className="font-serif font-bold text-sm text-emerald-950">
+                              <h4 className="font-serif font-semibold text-sm text-emerald-950 tabular-nums">
                                 Harmony Report ({companionReport.matchScore}% Match)
                               </h4>
                             </div>
-                            <p className="text-xs text-amber-900 italic font-medium leading-relaxed break-words">
+                            <p className="text-xs text-stone-700 italic font-medium leading-relaxed break-words">
                               "{companionReport.summary}"
                             </p>
                             <div>
-                              <h5 className="text-[10px] font-bold text-emerald-900 uppercase tracking-wider mb-1">Shared Strengths</h5>
+                              <h5 className="text-[11px] font-semibold text-emerald-900 uppercase tracking-wider mb-1">Shared Strengths</h5>
                               <ul className="space-y-1">
                                 {companionReport.sharedStrengths.map((str, idx) => (
-                                  <li key={idx} className="text-[11px] text-amber-900 flex items-center gap-1.5 font-medium">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                                  <li key={idx} className="text-xs text-stone-700 flex items-center gap-1.5 font-medium">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
                                     <span>{str}</span>
                                   </li>
                                 ))}
@@ -1261,14 +1247,14 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                           </div>
                         ) : (
                           <div className="space-y-3">
-                            <p className="text-xs text-amber-900 font-medium">
+                            <p className="text-xs text-stone-700 font-medium">
                               Answer 3 lifestyle questions to evaluate compatibility with {currentCompanion.name}:
                             </p>
                             {COMPATIBILITY_QUIZ_QUESTIONS.map((q) => {
                               const chosenVal = currentMatchQuizAnswers[q.id];
                               return (
-                                <div key={q.id} className="p-3 rounded-xl bg-white border border-amber-100">
-                                  <h5 className="text-xs font-semibold text-amber-950 mb-2">{q.question}</h5>
+                                <div key={q.id} className="p-3 rounded-xl bg-white border border-stone-200/80">
+                                  <h5 className="text-xs font-semibold text-stone-900 mb-2">{q.question}</h5>
                                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     {q.options.map((opt: any) => {
                                       const isChecked = chosenVal === opt.value;
@@ -1277,10 +1263,10 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                                           key={opt.value}
                                           type="button"
                                           onClick={() => handleSelectQuizOption(currentCompanion.id, q.id, opt.value)}
-                                          className={`p-2 rounded-lg border text-left text-[11px] transition-all cursor-pointer ${
+                                          className={`p-2 rounded-lg border text-left text-[11px] transition-colors cursor-pointer ${
                                             isChecked
-                                              ? "bg-amber-950 border-amber-950 text-white font-bold"
-                                              : "bg-amber-50/50 border-amber-100 text-amber-900 hover:bg-amber-100/50"
+                                              ? "bg-stone-900 border-stone-900 text-white font-semibold"
+                                              : "bg-stone-50/70 border-stone-200 text-stone-700 hover:bg-stone-100"
                                           }`}
                                         >
                                           <span className="font-semibold">{opt.label}: </span>
@@ -1298,7 +1284,7 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                                 type="button"
                                 onClick={() => handleSubmitQuiz(currentCompanion.id)}
                                 disabled={isAnalyzingCompatibility}
-                                className="px-5 py-2 bg-emerald-700 hover:bg-emerald-600 disabled:opacity-50 text-white text-xs font-bold rounded-xl transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-xs"
+                                className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                               >
                                 {isAnalyzingCompatibility ? (
                                   <>
@@ -1307,14 +1293,14 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
                                   </>
                                 ) : (
                                   <>
-                                    <Sparkles className="w-3.5 h-3.5 fill-emerald-100" />
+                                    <Sparkles className="w-3.5 h-3.5" />
                                     <span>Evaluate Compatibility</span>
                                   </>
                                 )}
                               </button>
                             </div>
                             {compatibilityError && (
-                              <p className="text-[10px] text-red-600 font-medium">{compatibilityError}</p>
+                              <p className="text-[11px] text-red-600 font-medium">{compatibilityError}</p>
                             )}
                           </div>
                         )}
@@ -1325,51 +1311,47 @@ export const UnifiedCompassExplorer: React.FC<UnifiedCompassExplorerProps> = ({
 
                 {/* RESPECTFUL DIGNIFIED CONTROLS BELOW CARD */}
                 <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5">
-                  {/* Previous / Return */}
                   <button
                     type="button"
                     onClick={handleSwipeRewind}
                     disabled={swipeIndex === 0}
-                    className={`px-4 py-2.5 rounded-xl border transition-all inline-flex items-center justify-center gap-1.5 text-xs font-bold ${
+                    className={`px-4 py-2.5 rounded-xl border transition-colors inline-flex items-center justify-center gap-1.5 text-xs font-semibold ${
                       swipeIndex === 0
                         ? "bg-stone-50 border-stone-200 text-stone-300 cursor-not-allowed"
-                        : "bg-amber-50/70 border-amber-200 text-amber-800 hover:bg-amber-100 cursor-pointer shadow-2xs"
+                        : "bg-white border-stone-200 text-stone-700 hover:bg-stone-50 cursor-pointer"
                     }`}
                     title="Return to Previous Companion"
                   >
                     <Undo2 className="w-3.5 h-3.5" />
-                    <span>‹ Previous</span>
+                    <span>Previous</span>
                   </button>
 
-                  {/* Main Action: Connect & Start Dialogue */}
                   <button
                     type="button"
                     onClick={() => {
                       setSelectedMatch(currentCompanion);
                       setActiveTab("conversations");
                     }}
-                    className="px-5 py-2.5 bg-amber-950 hover:bg-amber-900 text-white rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-sm hover:scale-[1.01] active:scale-[0.99] inline-flex items-center justify-center gap-2"
+                    className="px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-white rounded-xl font-semibold text-xs sm:text-sm transition-colors cursor-pointer shadow-2xs inline-flex items-center justify-center gap-2"
                   >
                     <MessageSquare className="w-4 h-4 text-rose-300 shrink-0" />
                     <span>Start Dialogue with {currentCompanion.name}</span>
                   </button>
 
-                  {/* Express Interest / Connect */}
                   <button
                     type="button"
                     onClick={() => handleSwipeAction("right")}
-                    className="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-2xs inline-flex items-center justify-center gap-1.5"
+                    className="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-xl font-semibold text-xs sm:text-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                     title="Express Interest & Save Profile"
                   >
                     <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
                     <span>Express Interest</span>
                   </button>
 
-                  {/* Next Profile */}
                   <button
                     type="button"
                     onClick={() => handleSwipeAction("left")}
-                    className="px-4 py-2.5 bg-white hover:bg-amber-50 border border-amber-200 text-amber-900 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-2xs inline-flex items-center justify-center gap-1.5"
+                    className="px-4 py-2.5 bg-white hover:bg-stone-50 border border-stone-200 text-stone-800 rounded-xl font-semibold text-xs sm:text-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                     title="Next Companion Profile"
                   >
                     <span>Next Profile ›</span>
